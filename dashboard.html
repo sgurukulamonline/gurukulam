@@ -947,13 +947,20 @@ function renderAvailableCourses() {
 
 async function load() {
   try {
-    const [cs, en] = await Promise.all([
+    const [cs, en, pur] = await Promise.all([
       list("courses"),
-      get(ref(db, "enrollments/" + me.uid))
+      get(ref(db, "enrollments/" + me.uid)),
+      get(ref(db, "purchases/" + me.uid))
     ]);
 
     courses = cs && cs.length ? cs.filter(c => c.published !== false) : [];
     enr = en.val() || {};
+    const purchases = pur.val() || {};
+    for (const pid of Object.keys(purchases)) {
+      if (!enr[pid]) {
+        enr[pid] = { progress: 0, isPaid: true, done: {} };
+      }
+    }
 
     const prog = c => (enr[c.id] && typeof enr[c.id].progress === "number") ? enr[c.id].progress : 0;
     const mine = courses.filter(c => enr[c.id]);
@@ -1034,6 +1041,12 @@ document.addEventListener("click", async e => {
 
   if (enrollId) {
     b.disabled = true;
+    const c = courses.find(x => x.id === enrollId);
+    const isPaid = (c && ((c.type === "paid") || (Number(c.price) > 0)));
+    if (isPaid && !enr[enrollId]?.isPaid) {
+      location.href = `course.html?id=${encodeURIComponent(enrollId)}`;
+      return;
+    }
     b.textContent = "Enrolling...";
     const r = ref(db, `enrollments/${me.uid}/${enrollId}`);
     await set(r, { progress: 0, enrolledAt: Date.now(), done: {} });
@@ -1042,6 +1055,11 @@ document.addEventListener("click", async e => {
   } else if (stepId) {
     b.disabled = true;
     const c = courses.find(x => x.id === stepId);
+    const isPaid = (c && ((c.type === "paid") || (Number(c.price) > 0)));
+    if (isPaid && !enr[stepId]?.isPaid) {
+      location.href = `course.html?id=${encodeURIComponent(stepId)}`;
+      return;
+    }
     const totalLessons = getCourseLessonCount(c);
     const doneObj = { ...(enr[stepId]?.done || {}) };
     

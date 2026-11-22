@@ -123,7 +123,31 @@ input,select,textarea{font:inherit;padding:10px 14px;border:1px solid var(--line
     <h2 id="formHeader">Add / Edit Course</h2>
     <form class="form" id="cForm">
       <input type="hidden" name="editId" id="cEditId">
-      <input type="hidden" name="type" id="cType" value="free">
+      
+      <!-- Course Pricing & Fee (Free vs Paid) -->
+      <div style="grid-column:1/-1;background:#fff8ea;padding:14px;border-radius:12px;border:1px solid var(--line)">
+        <label style="font-size:.84rem;font-weight:700;color:var(--maroon);display:block;margin-bottom:8px">
+          💳 Course Pricing &amp; Access Type (Free vs Paid)
+        </label>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:flex-start">
+          <div>
+            <label style="font-size:.78rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">Pricing Mode</label>
+            <select name="type" id="cType" style="font-weight:600;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff">
+              <option value="free">🟢 Free Course (No charge for seekers)</option>
+              <option value="paid">🔒 Paid Course (Requires Razorpay payment)</option>
+            </select>
+          </div>
+          <div id="priceWrapper" style="display:none">
+            <label style="font-size:.78rem;font-weight:600;color:var(--maroon);display:block;margin-bottom:4px">Course Price / Dakshina (₹ INR)</label>
+            <div style="position:relative;display:flex;align-items:center">
+              <span style="position:absolute;left:14px;font-weight:700;color:var(--maroon);font-size:1.1rem">₹</span>
+              <input type="number" name="price" id="cPrice" min="1" step="1" placeholder="e.g. 499" style="padding-left:32px;font-weight:700;color:var(--maroon)">
+            </div>
+            <small class="muted" style="font-size:.72rem;margin-top:4px;display:block">Seekers pay this one-time fee via Razorpay to permanently unlock the course on all devices.</small>
+          </div>
+        </div>
+      </div>
+
       <div>
         <label style="font-size:.78rem;font-weight:600;color:var(--muted)">Course Title</label>
         <input name="title" id="cTitle" placeholder="e.g. Bhagavad Gita Deep Study" required>
@@ -513,6 +537,11 @@ async function load() {
       const isPinned = c.pinned === true || c.pinned === "true";
       const pinBadge = isPinned ? `<span class="tag" style="background:#fef08a;color:#854d0e;font-weight:700">📌 Pinned #${c.pinOrder || 1}</span>` : "";
       
+      const isPaid = (c.type === "paid") || (Number(c.price) > 0);
+      const priceBadge = isPaid
+        ? `<span class="tag" style="background:#fef08a;color:#854d0e;font-weight:700">🔒 Paid (₹${c.price || 0})</span>`
+        : `<span class="tag" style="background:#dcfce7;color:#166534;font-weight:700">🟢 Free</span>`;
+
       const lesCount = Array.isArray(c.lessons) ? c.lessons.length : (typeof c.lessons === "number" ? c.lessons : 1);
       const relTime = c.releaseTime ? ` · Release: ${when(c.releaseTime)}` : "";
       const rawAges = Array.isArray(c.ageGroups) && c.ageGroups.length
@@ -534,6 +563,7 @@ async function load() {
           <span>
             <b>${esc(c.title)}</b> 
             <span class="tag ${c.published !== false ? 'published' : 'draft'}">${c.published !== false ? 'Published' : 'Draft'}</span>
+            ${priceBadge}
             ${pinBadge}
             <span class="tag" style="background:#fef3c7;color:#92400e">🎯 ${esc(ageLabels)}</span>
             <br><span class="muted"><b>${lesCount} Lessons</b>${lessonsSummary ? ` (${esc(lessonsSummary)})` : ''}${relTime}</span>
@@ -556,6 +586,9 @@ async function load() {
 const resetCourseForm = () => {
   $("cForm").reset();
   $("cEditId").value = "";
+  $("cType").value = "free";
+  $("cPrice").value = "";
+  $("priceWrapper").style.display = "none";
   $("cPinned").checked = false;
   $("cReleaseTime").value = "";
   document.querySelectorAll(".course-age-cb").forEach(cb => {
@@ -568,12 +601,27 @@ const resetCourseForm = () => {
   $("cCancelBtn").style.display = "none";
 };
 
+$("cType").addEventListener("change", e => {
+  const isPaid = (e.target.value === "paid");
+  $("priceWrapper").style.display = isPaid ? "block" : "none";
+  if (isPaid) $("cPrice").focus();
+});
+
 $("cCancelBtn").onclick = resetCourseForm;
 
 $("cForm").onsubmit = async e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target));
   const editId = f.editId;
+
+  const courseType = f.type || "free";
+  const coursePrice = courseType === "paid" ? Math.max(0, parseInt(f.price, 10) || 0) : 0;
+
+  if (courseType === "paid" && coursePrice <= 0) {
+    alert("⚠️ Please enter a valid course price / fee (in ₹ INR) for paid courses.");
+    $("cPrice").focus();
+    return;
+  }
 
   const checkedAges = Array.from(document.querySelectorAll('.course-age-cb:checked')).map(cb => cb.value);
   const selectedAgeGroups = checkedAges.length ? checkedAges : ["kids", "adults"];
@@ -589,7 +637,8 @@ $("cForm").onsubmit = async e => {
   const courseData = {
     title: f.title.trim(),
     desc: (f.desc || "").trim(),
-    type: f.type || "free",
+    type: courseType,
+    price: coursePrice,
     ageGroups: selectedAgeGroups,
     ageGroup: selectedAgeGroups.join(","),
     releaseTime: f.releaseTime ? new Date(f.releaseTime).getTime() : 0,
@@ -655,6 +704,8 @@ document.addEventListener("click", async e => {
       $("cTitle").value = course.title || "";
       $("cDesc").value = course.desc || "";
       $("cType").value = course.type || "free";
+      $("cPrice").value = course.price || "";
+      $("priceWrapper").style.display = (course.type === "paid") ? "block" : "none";
       
       const rawCourseAges = Array.isArray(course.ageGroups) && course.ageGroups.length
         ? course.ageGroups

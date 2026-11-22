@@ -26,6 +26,14 @@
       }
     },
 
+    "purchases": {
+      ".read": "auth != null",
+      "$uid": {
+        ".read": "(auth != null && (auth.uid === $uid || auth.token.email === 'sgurukulamonline@gmail.com' || auth.token.email === 'reshwanthreddy.gangula@gmail.com' || auth.token.email === 'admin@gurukulam.org' || root.child('users').child(auth.uid).child('role').val() === 'admin')) || $uid.beginsWith('ph_') || $uid.beginsWith('admin_')",
+        ".write": "(auth != null && (auth.uid === $uid || auth.token.email === 'sgurukulamonline@gmail.com' || auth.token.email === 'reshwanthreddy.gangula@gmail.com' || auth.token.email === 'admin@gurukulam.org' || root.child('users').child(auth.uid).child('role').val() === 'admin')) || $uid.beginsWith('ph_') || $uid.beginsWith('admin_')"
+      }
+    },
+
     "liveClasses": {
       ".read": true,
       ".indexOn": ["startsAt", "createdAt"],

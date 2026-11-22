@@ -421,6 +421,11 @@ function render() {
 
   grid.innerHTML = filtered.map(c => {
     const icon = getCourseIcon(c.id);
+    const priceNum = Math.max(0, parseInt(c.price, 10) || 0);
+    const isPaid = (c.type === "paid") || (priceNum > 0);
+    const priceTag = isPaid 
+      ? `<span class="tag" style="background:#fef08a;color:#854d0e;font-weight:700">🔒 ₹${priceNum}</span>` 
+      : `<span class="tag" style="background:#dcfce7;color:#166534;font-weight:700">🟢 Free</span>`;
     return `<a class="course" href="course.html?id=${encodeURIComponent(c.id)}">
       ${c.imageUrl 
         ? `<div class="pic"><img src="${esc(c.imageUrl)}" alt="${esc(c.title)}" loading="lazy" onerror="this.onerror=null;this.parentElement.className='pic ph';this.parentElement.innerHTML='${icon}';"></div>` 
@@ -430,6 +435,7 @@ function render() {
         <h3>${esc(c.title)}</h3>
         <div class="tags">
           <span class="lessons">${getCourseLessonCount(c)} Lessons</span>
+          ${priceTag}
         </div>
         <div class="rate"><b>★</b> ${c.rating || "4.8"}</div>
       </div>

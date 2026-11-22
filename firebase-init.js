@@ -31,6 +31,13 @@ const hasRealFirebase = Boolean(
 );
 
 // -------------------------------------------------------------
+// RAZORPAY PAYMENT GATEWAY CONFIGURATION
+// -------------------------------------------------------------
+// Replace 'rzp_test_XXXXXXXXXXXXXXXX' below with your live or test Razorpay Key ID
+// (Obtained from Razorpay Dashboard -> Account & Settings -> API Keys)
+export const RAZORPAY_KEY_ID = "rzp_test_XXXXXXXXXXXXXXXX";
+
+// -------------------------------------------------------------
 // DEFAULT DATA SET FOR GURUKULAM
 // -------------------------------------------------------------
 // Courses start clean and empty until the admin adds them from the dashboard
@@ -921,9 +928,20 @@ export async function loadCourses(el, limit, onlyPinned = false, showMoreCard = 
     let html = cs.map(c => {
       const icon = getCourseIcon(c.id);
       const lesCount = getCourseLessonCount(c);
+      const isPaid = (c.type === "paid" && Number(c.price) > 0);
+      const priceTag = isPaid 
+        ? `<span class="tag" style="background:#fef08a;color:#854d0e;font-weight:700">🔒 ₹${c.price}</span>` 
+        : `<span class="tag" style="background:#dcfce7;color:#166534;font-weight:700">🟢 Free</span>`;
       return `<a class="course" href="course.html?id=${encodeURIComponent(c.id)}">
       ${c.imageUrl ? `<div class="pic"><img src="${esc(c.imageUrl)}" alt="${esc(c.title)}" loading="lazy" onerror="this.onerror=null;this.parentElement.className='pic ph';this.parentElement.innerHTML='${icon}';"></div>` : `<div class="pic ph" style="background:linear-gradient(135deg,#e7a15a,#9a4a1f)">${icon}</div>`}
-      <div class="body"><h3>${esc(c.title)}</h3><div class="tags"><span class="lessons">${lesCount} Lessons</span></div><div class="rate"><b>★</b> ${c.rating || "4.8"}</div></div></a>`;
+      <div class="body">
+        <h3>${esc(c.title)}</h3>
+        <div class="tags">
+          <span class="lessons">${lesCount} Lessons</span>
+          ${priceTag}
+        </div>
+        <div class="rate"><b>★</b> ${c.rating || "4.8"}</div>
+      </div></a>`;
     }).join("");
 
     if (showMoreCard) {
@@ -944,5 +962,163 @@ export async function loadCourses(el, limit, onlyPinned = false, showMoreCard = 
     if (sec) sec.style.display = "none";
     if (el) el.innerHTML = "";
   }
+}
+
+// -------------------------------------------------------------
+// RAZORPAY INTEGRATION HELPERS
+// -------------------------------------------------------------
+
+// Dynamically load the Razorpay checkout script
+export function loadRazorpayScript() {
+  return new Promise((resolve, reject) => {
+    if (window.Razorpay) {
+      resolve(true);
+      return;
+    }
+    const existing = document.querySelector('script[src*="checkout.razorpay.com"]');
+    if (existing) {
+      existing.addEventListener("load", () => resolve(true));
+      existing.addEventListener("error", () => reject(new Error("Failed to load Razorpay SDK.")));
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = "https://checkout.razorpay.com/v1/checkout.js";
+    s.async = true;
+    s.onload = () => resolve(true);
+    s.onerror = () => reject(new Error("Failed to load Razorpay payment SDK. Please verify internet connectivity."));
+    document.head.appendChild(s);
+  });
+}
+
+// Open Razorpay Modal & Process Payment
+export async function openRazorpayCheckout({ course, user, onSuccess, onFailure }) {
+  if (!user || !user.uid) {
+    throw new Error("AUTH_REQUIRED");
+  }
+
+  const priceNum = Math.max(0, parseInt(course.price, 10) || 0);
+  if (priceNum <= 0) {
+    throw new Error("INVALID_PRICE");
+  }
+
+  if (RAZORPAY_KEY_ID.includes("XXXX")) {
+    throw new Error("Razorpay Key ID has not been configured yet. Please update 'RAZORPAY_KEY_ID' in firebase-init.js (line 38) with your live or test key.");
+  }
+
+  await loadRazorpayScript();
+
+  if (!window.Razorpay) {
+    throw new Error("Razorpay SDK could not be loaded.");
+  }
+
+  const amountPaise = priceNum * 100;
+
+  const rawPhone = (user.phoneNumber || user.phone || "").replace(/\D/g, "");
+  const cleanPhone = rawPhone.length > 10 ? rawPhone.slice(-10) : rawPhone;
+  const rawEmail = user.email || "";
+  const isRealEmail = rawEmail && !rawEmail.endsWith("@gurukulam.org") && rawEmail !== "pending";
+
+  const options = {
+    key: RAZORPAY_KEY_ID,
+    amount: amountPaise,
+    currency: "INR",
+    name: "Sanathana Gurukulam",
+    description: course.title || "Sacred Course Enrollment",
+    image: "images/logo.png",
+    prefill: {
+      name: user.displayName || user.name || "Sadhaka",
+      contact: cleanPhone ? ("+91" + cleanPhone) : "",
+      email: isRealEmail ? rawEmail : ""
+    },
+    notes: {
+      courseId: course.id,
+      courseTitle: course.title || "",
+      userId: user.uid
+    },
+    theme: {
+      color: "#7A2E16"
+    },
+    modal: {
+      backdropclose: false,
+      escape: true,
+      ondismiss: function () {
+        if (typeof onFailure === "function") {
+          onFailure({ cancelled: true, message: "Payment was cancelled." });
+        }
+      }
+    },
+    handler: async function (response) {
+      try {
+        await recordCoursePurchase({
+          course,
+          user,
+          paymentId: response.razorpay_payment_id,
+          orderId: response.razorpay_order_id || "",
+          signature: response.razorpay_signature || ""
+        });
+        if (typeof onSuccess === "function") {
+          await onSuccess(response);
+        }
+      } catch (err) {
+        console.error("Error finalizing purchase in database:", err);
+        if (typeof onFailure === "function") {
+          onFailure({ cancelled: false, message: "Payment succeeded but course enrollment record could not be updated. Please contact Gurukulam admin with Payment ID: " + response.razorpay_payment_id });
+        }
+      }
+    }
+  };
+
+  const rzp = new window.Razorpay(options);
+  rzp.on("payment.failed", function (resp) {
+    console.error("Razorpay payment failed:", resp.error);
+    if (typeof onFailure === "function") {
+      onFailure({ cancelled: false, message: resp.error?.description || "Payment failed. Please try again." });
+    }
+  });
+  rzp.open();
+}
+
+// Record verified purchase & unlock course permanently across all devices
+export async function recordCoursePurchase({ course, user, paymentId, orderId = "", signature = "" }) {
+  if (!user || !user.uid || !course || !course.id) {
+    throw new Error("Invalid purchase parameters.");
+  }
+
+  const now = Date.now();
+  const priceNum = Math.max(0, parseInt(course.price, 10) || 0);
+
+  // 1. Permanent Purchase Record in purchases node
+  const purchaseData = {
+    courseId: course.id,
+    courseTitle: course.title || "",
+    amount: priceNum,
+    currency: "INR",
+    paymentId: paymentId || ("pay_manual_" + now),
+    orderId: orderId,
+    signature: signature,
+    purchasedAt: now,
+    userId: user.uid,
+    userPhone: (user.phoneNumber || user.phone || "").replace(/\D/g, ""),
+    userName: user.displayName || user.name || "Sadhaka",
+    userEmail: user.email || "",
+    status: "paid"
+  };
+
+  await set(ref(db, `purchases/${user.uid}/${course.id}`), purchaseData);
+
+  // 2. Permanent Enrollment Record in enrollments node
+  const enrollmentData = {
+    progress: 0,
+    enrolledAt: now,
+    isPaid: true,
+    paidAmount: priceNum,
+    paymentId: paymentId || ("pay_manual_" + now),
+    done: {},
+    lastSyncedAt: now
+  };
+
+  await set(ref(db, `enrollments/${user.uid}/${course.id}`), enrollmentData);
+
+  return { purchaseData, enrollmentData };
 }
 

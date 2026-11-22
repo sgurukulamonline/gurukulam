@@ -71,6 +71,19 @@ service cloud.firestore {
     }
 
     // -------------------------------------------------------------
+    // 3b. Purchases Collection (Razorpay Transactions)
+    // -------------------------------------------------------------
+    match /purchases/{userId} {
+      allow read: if isOwner(userId) || isPhoneUser(userId) || isAdmin();
+      allow write: if isOwner(userId) || isPhoneUser(userId) || isAdmin();
+
+      match /{allSubcollections=**} {
+        allow read: if isOwner(userId) || isPhoneUser(userId) || isAdmin();
+        allow write: if isOwner(userId) || isPhoneUser(userId) || isAdmin();
+      }
+    }
+
+    // -------------------------------------------------------------
     // 4. Live Classes & Satsangs (Public View, Admin Managed)
     // -------------------------------------------------------------
     match /liveClasses/{classId} {

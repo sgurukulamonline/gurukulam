@@ -296,6 +296,104 @@ button{font:inherit;cursor:pointer;border:0}
 }
 
 
+/* Premium Paywall Box */
+.paywall-box {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 38px 24px;
+  text-align: center;
+  border: 2px solid var(--sand);
+  box-shadow: 0 10px 30px rgba(74,31,14,.1);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.paywall-box::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--gold), #f59e0b, var(--gold));
+}
+.paywall-shield {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  margin: 0 auto 16px;
+  box-shadow: 0 6px 18px rgba(217,154,39,.25);
+  border: 1.5px solid var(--gold);
+}
+.paywall-price-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  background: #fff;
+  padding: 8px 22px;
+  border-radius: 30px;
+  border: 1.5px solid rgba(122,46,22,.2);
+  margin: 14px 0 18px;
+  box-shadow: 0 2px 8px rgba(74,31,14,.06);
+}
+.paywall-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto 24px;
+  text-align: left;
+  font-size: .88rem;
+}
+.paywall-features-grid > div {
+  background: #fff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  color: var(--brown);
+}
+.paywall-unlock-btn {
+  font-weight: 700;
+  font-size: 1.08rem;
+  padding: 14px 32px;
+  box-shadow: 0 8px 24px rgba(122,46,22,.32);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  border-radius: 14px;
+  transition: transform .2s, box-shadow .2s;
+}
+.paywall-unlock-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(122,46,22,.4);
+}
+.paywall-unlock-btn:active {
+  transform: translateY(0);
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(74,31,14,.65);
+  backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.modal-box {
+  background: #fff; border-radius: 22px;
+  padding: 28px 24px; width: 100%; max-width: 480px;
+  border: 1.5px solid var(--sand);
+  box-shadow: 0 12px 36px rgba(0,0,0,.35);
+  animation: modalPop .25s ease;
+}
+@keyframes modalPop {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
 footer{margin-top:44px;background:var(--brown);color:var(--sand);padding: 36px 16px calc(115px + env(safe-area-inset-bottom, 16px));text-align:center}
 footer h3{font-size:1.6rem;color:var(--cream);font-family:'Cormorant Garamond',serif}
 footer p{font-size:.82rem;opacity:.8;margin-top:6px}
@@ -321,11 +419,15 @@ footer p{font-size:.82rem;opacity:.8;margin-top:6px}
 </div>
 
 <script type="module">
-import { auth, db, onAuthStateChanged, ref, get, set, update, remove, esc, parseYouTube, parseVideoSource, DEFAULT_COURSES, getCourseLessonCount } from "./firebase-init.js";
+import { auth, db, onAuthStateChanged, ref, get, set, update, remove, esc, parseYouTube, parseVideoSource, DEFAULT_COURSES, getCourseLessonCount, RAZORPAY_KEY_ID, openRazorpayCheckout, recordCoursePurchase } from "./firebase-init.js";
 
 const box = document.getElementById("box");
 const id = new URLSearchParams(location.search).get("id");
-let user, course, enr;
+let user = null, course = null, enr = null, purchaseRecord = null;
+let isAdmin = false;
+let hasAccess = false;
+let isPaidCourse = false;
+let priceVal = 0;
 let activeLessonIdx = 0;
 const path = () => `enrollments/${user.uid}/${id}`;
 
@@ -340,6 +442,17 @@ onAuthStateChanged(auth, async u => {
       link.textContent = "Login";
       link.href = "login.html";
     }
+  }
+  if (u) {
+    try {
+      const uSnap = await get(ref(db, `users/${u.uid}`));
+      const uData = uSnap.val() || {};
+      isAdmin = (uData.role === "admin");
+    } catch(e) {
+      isAdmin = false;
+    }
+  } else {
+    isAdmin = false;
   }
   await load();
 });
@@ -444,7 +557,27 @@ async function load() {
     return;
   }
 
-  enr = user ? (await get(ref(db, path()))).val() : getGuestEnrollment(id);
+  // Compute pricing & access
+  priceVal = Math.max(0, parseInt(course.price, 10) || 0);
+  isPaidCourse = (course.type === "paid") || (priceVal > 0);
+
+  purchaseRecord = null;
+  if (user) {
+    try {
+      const pSnap = await get(ref(db, `purchases/${user.uid}/${id}`));
+      purchaseRecord = pSnap.val();
+    } catch(e) {}
+    enr = (await get(ref(db, path()))).val();
+  } else {
+    // Guest access only valid for free courses
+    enr = isPaidCourse ? null : getGuestEnrollment(id);
+  }
+
+  if (isPaidCourse) {
+    hasAccess = Boolean(isAdmin || purchaseRecord || (enr && (enr.isPaid || enr.paymentId)));
+  } else {
+    hasAccess = true;
+  }
 
   const lessons = getCourseLessons(course);
   if (enr && enr.done) {
@@ -484,17 +617,27 @@ function render() {
   const pr = enr && n > 0 ? Math.min(100, Math.round(completedCount / n * 100)) : 0;
 
   const loginRedirect = "login.html?redirect=" + encodeURIComponent("course.html?id=" + id);
-  const act = !enr
-    ? `<button class="btn gold" id="enroll">Enroll &amp; Start Learning</button>`
-    : `
+  
+  let act = "";
+  if (isPaidCourse && !hasAccess) {
+    if (user) {
+      act = `<button class="btn gold" id="btnBuyHero">⚡ Unlock Full Course — ₹${priceVal}</button>`;
+    } else {
+      act = `<a class="btn gold" href="${loginRedirect}">🔐 Sign In to Unlock — ₹${priceVal}</a>`;
+    }
+  } else if (!enr) {
+    act = `<button class="btn gold" id="enroll">Enroll &amp; Start Learning</button>`;
+  } else {
+    act = `
       <div class="bar"><i style="width:${pr}%"></i></div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px">
         <span class="muted">${pr}% complete (${completedCount}/${n} lessons)</span>
         ${pr >= 100 ? (user ? `<a class="btn sm gold" href="certificate.html?id=${encodeURIComponent(id)}&uid=${encodeURIComponent(user.uid)}">🏅 View Certificate</a>` : `<a class="btn sm gold" href="${loginRedirect}">🏅 Sign In to Claim Certificate</a>`) : ''}
       </div>
     `;
+  }
 
-  const guestSyncBanner = (!user && enr) ? `
+  const guestSyncBanner = (!user && enr && !isPaidCourse) ? `
     <div style="margin-top:16px;padding:12px 14px;background:rgba(232,201,143,.25);border:1px solid var(--line);border-radius:12px;font-size:.82rem;line-height:1.4">
       <div style="font-weight:600;color:var(--brown);margin-bottom:4px">✨ Progress Saved Locally</div>
       <span style="color:var(--muted)">Sign in anytime to sync to the cloud across all your devices.</span>
@@ -502,87 +645,133 @@ function render() {
     </div>
   ` : "";
 
-  // Active Lesson Content Blocks
-  const activeBlocks = Array.isArray(activeLesson.blocks) ? activeLesson.blocks : [];
-  const blocksHtml = activeBlocks.length ? activeBlocks.map((sec, idx) => {
-    if (sec.type === "video") {
-      const vSrc = parseVideoSource(sec.url);
-      let embedUrl = "";
-      if (vSrc && vSrc.provider === "youtube" && vSrc.videoId) {
-        embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vSrc.videoId)}?rel=0&modestbranding=1&playsinline=1`;
-      } else if (vSrc && vSrc.embedUrl) {
-        embedUrl = vSrc.embedUrl;
-      } else {
-        const yt = parseYouTube(sec.url);
-        if (yt && yt.videoId) {
-          embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt.videoId)}?rel=0&modestbranding=1&playsinline=1`;
-        } else {
-          embedUrl = sec.url || "";
-        }
-      }
+  // Content Blocks: STRICT PAYWALL ENFORCEMENT
+  let blocksHtml = "";
+  if (isPaidCourse && !hasAccess) {
+    // If unpaid, completely withhold video embeds, photo URLs, and study matter
+    blocksHtml = `
+      <div class="paywall-box">
+        <div class="paywall-shield">🔒</div>
+        <div class="tag gold" style="font-size:.82rem;font-weight:700;margin-bottom:12px;display:inline-block">PREMIUM SACRED COURSE</div>
+        <h2 style="font-size:1.95rem;color:var(--maroon);margin-bottom:10px">Sacred Curriculum Locked</h2>
+        <p class="muted" style="max-width:540px;margin:0 auto 16px;line-height:1.6;font-size:.95rem">
+          This sacred learning journey is reserved for enrolled Sadhakas. Complete a one-time enrollment to unlock all video lectures, scriptures, study materials, and certification across all your devices.
+        </p>
 
-      return `
-        <div class="section-block video-block" id="block_${idx}">
-          ${sec.title ? `<h3 class="section-title">🎥 ${esc(sec.title)}</h3>` : ''}
-          <div class="yt-player-container">
-            <iframe
-              src="${esc(embedUrl)}"
-              title="${esc(sec.title || 'Lesson Video')}"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen>
-            </iframe>
-          </div>
+        <div class="paywall-price-badge">
+          <span style="font-size:1.75rem;font-weight:700;color:var(--maroon)">₹${priceVal}</span>
+          <span class="muted" style="font-size:.85rem;font-weight:600">INR · Lifetime Access</span>
         </div>
-      `;
-    } else if (sec.type === "photo" || sec.type === "image") {
-      return `
-        <div class="section-block photo-block" id="block_${idx}">
-          ${sec.title ? `<h3 class="section-title">🖼️ ${esc(sec.title)}</h3>` : ''}
-          <div class="photo-card">
-            <img src="${esc(sec.url)}" alt="${esc(sec.title || 'Course Photo')}" loading="lazy">
-            ${sec.caption ? `<div class="photo-caption">${esc(sec.caption)}</div>` : ''}
-          </div>
+
+        <div class="paywall-features-grid">
+          <div>✨ <b>Full Lifetime Access</b> across all your devices</div>
+          <div>🎬 <b>Complete Video Lectures</b> &amp; guided chanting</div>
+          <div>📜 <b>Authentic Scriptures</b> &amp; contemplation notes</div>
+          <div>🏅 <b>Gurukulam Certificate</b> upon completion</div>
         </div>
-      `;
-    } else {
-      const formattedText = esc(sec.text || "").replace(/\n/g, "<br>");
-      return `
-        <div class="section-block matter-block" id="block_${idx}">
-          ${sec.title ? `<h3 class="section-title">📝 ${esc(sec.title)}</h3>` : ''}
-          <div class="matter-card">
-            <div class="matter-content">${formattedText}</div>
-          </div>
+
+        <div>
+          ${user ? `
+            <button class="btn gold paywall-unlock-btn" id="btnPaywallUnlock">
+              ⚡ Pay ₹${priceVal} &amp; Unlock Immediately
+            </button>
+          ` : `
+            <a class="btn gold paywall-unlock-btn" href="${loginRedirect}">
+              🔐 Sign In with Mobile to Unlock (₹${priceVal})
+            </a>
+          `}
         </div>
-      `;
-    }
-  }).join("") : `
-    <div style="background:var(--card);border-radius:18px;padding:36px 24px;text-align:center;border:1px dashed var(--line);margin-bottom:24px">
-      <div style="font-size:3rem;margin-bottom:10px">🪷</div>
-      <h3 style="color:var(--maroon);font-size:1.45rem;margin-bottom:8px">Lesson Study &amp; Contemplation</h3>
-      <p class="muted" style="max-width:540px;margin:0 auto 18px;font-size:.95rem;line-height:1.6">
-        Contemplate the teachings of <b>${esc(activeLesson.title)}</b>. Practice svadhyaya (self-study) and reflection in accordance with traditional Gurukulam discipline.
-      </p>
-      ${enr ? `<button class="btn gold sm" id="btnMarkCurDone" data-l="${activeLessonIdx + 1}">${done["L" + (activeLessonIdx + 1)] ? '✓ Completed (Tap to undo)' : '✓ Mark Lesson as Done'}</button>` : ''}
-    </div>
-  `;
+        <p class="muted" style="font-size:.78rem;margin-top:14px">
+          🔒 Powered by Razorpay · 100% Secure · Multi-Device Cloud Sync
+        </p>
+      </div>
+    `;
+  } else {
+    // Active Lesson Content Blocks for authorized users
+    const activeBlocks = Array.isArray(activeLesson.blocks) ? activeLesson.blocks : [];
+    blocksHtml = activeBlocks.length ? activeBlocks.map((sec, idx) => {
+      if (sec.type === "video") {
+        const vSrc = parseVideoSource(sec.url);
+        let embedUrl = "";
+        if (vSrc && vSrc.provider === "youtube" && vSrc.videoId) {
+          embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vSrc.videoId)}?rel=0&modestbranding=1&playsinline=1`;
+        } else if (vSrc && vSrc.embedUrl) {
+          embedUrl = vSrc.embedUrl;
+        } else {
+          const yt = parseYouTube(sec.url);
+          if (yt && yt.videoId) {
+            embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt.videoId)}?rel=0&modestbranding=1&playsinline=1`;
+          } else {
+            embedUrl = sec.url || "";
+          }
+        }
+
+        return `
+          <div class="section-block video-block" id="block_${idx}">
+            ${sec.title ? `<h3 class="section-title">🎥 ${esc(sec.title)}</h3>` : ''}
+            <div class="yt-player-container">
+              <iframe
+                src="${esc(embedUrl)}"
+                title="${esc(sec.title || 'Lesson Video')}"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+        `;
+      } else if (sec.type === "photo" || sec.type === "image") {
+        return `
+          <div class="section-block photo-block" id="block_${idx}">
+            ${sec.title ? `<h3 class="section-title">🖼️ ${esc(sec.title)}</h3>` : ''}
+            <div class="photo-card">
+              <img src="${esc(sec.url)}" alt="${esc(sec.title || 'Course Photo')}" loading="lazy">
+              ${sec.caption ? `<div class="photo-caption">${esc(sec.caption)}</div>` : ''}
+            </div>
+          </div>
+        `;
+      } else {
+        const formattedText = esc(sec.text || "").replace(/\n/g, "<br>");
+        return `
+          <div class="section-block matter-block" id="block_${idx}">
+            ${sec.title ? `<h3 class="section-title">📝 ${esc(sec.title)}</h3>` : ''}
+            <div class="matter-card">
+              <div class="matter-content">${formattedText}</div>
+            </div>
+          </div>
+        `;
+      }
+    }).join("") : `
+      <div style="background:var(--card);border-radius:18px;padding:36px 24px;text-align:center;border:1px dashed var(--line);margin-bottom:24px">
+        <div style="font-size:3rem;margin-bottom:10px">🪷</div>
+        <h3 style="color:var(--maroon);font-size:1.45rem;margin-bottom:8px">Lesson Study &amp; Contemplation</h3>
+        <p class="muted" style="max-width:540px;margin:0 auto 18px;font-size:.95rem;line-height:1.6">
+          Contemplate the teachings of <b>${esc(activeLesson.title)}</b>. Practice svadhyaya (self-study) and reflection in accordance with traditional Gurukulam discipline.
+        </p>
+        ${enr ? `<button class="btn gold sm" id="btnMarkCurDone" data-l="${activeLessonIdx + 1}">${done["L" + (activeLessonIdx + 1)] ? '✓ Completed (Tap to undo)' : '✓ Mark Lesson as Done'}</button>` : ''}
+      </div>
+    `;
+  }
 
   // Syllabus list
   const syllabusHtml = lessons.map((les, idx) => {
     const isCompleted = Boolean(done["L" + (idx + 1)]);
     const isActive = (idx === activeLessonIdx);
+    const isLocked = isPaidCourse && !hasAccess;
     return `
-      <div class="lesson-card-item ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}" data-lesson-idx="${idx}">
-        ${enr ? `
+      <div class="lesson-card-item ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''} ${isLocked ? 'locked' : ''}" data-lesson-idx="${idx}" style="${isLocked ? 'cursor:pointer;opacity:0.88' : ''}">
+        ${isLocked ? `
+          <span style="font-size:1.1rem;margin-top:4px" title="Locked - Unlock course to access">🔒</span>
+        ` : (enr ? `
           <input type="checkbox" class="lesson-cb" data-l="${idx + 1}" ${isCompleted ? 'checked' : ''} title="Mark lesson complete">
         ` : `
           <span style="font-size:1.1rem;margin-top:4px" title="Enroll to unlock">🔒</span>
-        `}
+        `)}
         <div class="lesson-num-badge">${isCompleted ? '✓' : (idx + 1)}</div>
         <div style="flex:1;min-width:0">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
             <b class="lesson-title-text" style="font-size:.92rem;color:var(--brown)">${esc(les.title)}</b>
-            ${isActive ? '<span class="tag gold" style="font-size:.65rem;flex-shrink:0">Studying</span>' : ''}
+            ${isActive ? '<span class="tag gold" style="font-size:.65rem;flex-shrink:0">Studying</span>' : (isLocked ? '<span class="tag" style="background:#fee2e2;color:#991b1b;font-size:.65rem;flex-shrink:0">🔒 Locked</span>' : '')}
           </div>
           <div class="muted" style="font-size:.78rem;margin-top:2px">
             <span>⏱️ ${esc(les.duration || '15 mins')}</span>
@@ -594,7 +783,15 @@ function render() {
   }).join("");
 
   const isCurDone = Boolean(done["L" + (activeLessonIdx + 1)]);
-  const navHtml = `
+  const navHtml = (isPaidCourse && !hasAccess) ? `
+    <div class="lesson-nav-bar" style="justify-content:center;gap:14px">
+      ${user ? `
+        <button class="btn gold sm" id="btnNavUnlock">⚡ Unlock Sacred Course (₹${priceVal})</button>
+      ` : `
+        <a class="btn gold sm" href="${loginRedirect}">🔐 Sign In with Mobile to Unlock (₹${priceVal})</a>
+      `}
+    </div>
+  ` : `
     <div class="lesson-nav-bar">
       <button class="btn ghost sm" id="btnPrevLesson" ${activeLessonIdx <= 0 ? 'disabled style="opacity:.35;cursor:not-allowed"' : ''}>
         ← Prev Lesson
@@ -614,14 +811,29 @@ function render() {
     </div>
   `;
 
+  const sidebarAction = (isPaidCourse && !hasAccess) ? `
+    <div style="margin-top:16px;text-align:center">
+      ${user ? `
+        <button class="btn gold sm" id="btnSideUnlock" style="width:100%">⚡ Unlock Course (₹${priceVal})</button>
+      ` : `
+        <a class="btn gold sm" href="${loginRedirect}" style="width:100%">🔐 Sign In to Unlock (₹${priceVal})</a>
+      `}
+    </div>
+  ` : (!enr ? `
+    <div style="margin-top:16px;text-align:center">
+      <button class="btn gold sm" id="enrollSide">Enroll &amp; Start Learning</button>
+    </div>
+  ` : "");
+
   box.innerHTML = `
     <div class="hero2">
       <div class="pic-box">
         ${course.imageUrl ? `<img src="${esc(course.imageUrl)}" alt="${esc(course.title)}" onerror="this.onerror=null;this.parentElement.innerHTML='<span style=\\'font-size:4rem\\'>${getCourseIcon(course.id)}</span>'">` : `<span style="font-size:4rem">${getCourseIcon(course.id)}</span>`}
       </div>
       <div>
-        <div style="margin-bottom:8px">
+        <div style="margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <span class="muted"><b>${n} Lessons</b></span>
+          ${isPaidCourse ? `<span class="tag" style="background:#fee2e2;color:#991b1b;font-weight:700">🔒 Paid Course · ₹${priceVal}</span>` : `<span class="tag" style="background:#dcfce7;color:#166534;font-weight:700">🟢 Free Course</span>`}
         </div>
         <h1>${esc(course.title)}</h1>
         <p class="muted" style="margin:10px 0 18px;font-size:.95rem">${esc(course.desc || "")}</p>
@@ -638,14 +850,14 @@ function render() {
             <span class="tag gold" style="font-weight:700">Lesson ${activeLessonIdx + 1} of ${n}</span>
             <div style="display:flex;gap:8px;align-items:center">
               <span class="muted" style="font-size:.85rem">⏱️ ${esc(activeLesson.duration || "15 mins")}</span>
-              ${isCurDone ? '<span class="tag" style="background:#dcfce7;color:#166534;font-weight:700">✓ Completed</span>' : '<span class="tag" style="background:#fef3c7;color:#92400e;font-weight:700">⏳ In Progress</span>'}
+              ${hasAccess && isCurDone ? '<span class="tag" style="background:#dcfce7;color:#166534;font-weight:700">✓ Completed</span>' : (hasAccess ? '<span class="tag" style="background:#fef3c7;color:#92400e;font-weight:700">⏳ In Progress</span>' : '<span class="tag" style="background:#fee2e2;color:#991b1b;font-weight:700">🔒 Premium</span>')}
             </div>
           </div>
           <h2 style="font-size:1.85rem;color:var(--maroon);line-height:1.2;margin-bottom:6px">${esc(activeLesson.title)}</h2>
           ${activeLesson.summary ? `<p class="muted" style="font-size:.92rem;margin-bottom:4px">${esc(activeLesson.summary)}</p>` : ''}
         </div>
 
-        <!-- Active Lesson Content Blocks -->
+        <!-- Active Lesson Content Blocks (or Locked Paywall Box) -->
         <div style="margin-bottom:20px">
           ${blocksHtml}
         </div>
@@ -669,7 +881,7 @@ function render() {
           </div>
 
           ${guestSyncBanner}
-          ${!enr ? '<div style="margin-top:16px;text-align:center"><button class="btn gold sm" id="enrollSide">Enroll &amp; Start Learning</button></div>' : ''}
+          ${sidebarAction}
         </div>
       </div>
     </div>
@@ -677,6 +889,10 @@ function render() {
 }
 
 async function startEnrollment() {
+  if (isPaidCourse && !hasAccess) {
+    await handlePaidEnrollment();
+    return;
+  }
   if (user) {
     await set(ref(db, path()), { progress: 0, enrolledAt: Date.now(), done: {} });
   } else {
@@ -685,7 +901,70 @@ async function startEnrollment() {
   await load();
 }
 
+async function handlePaidEnrollment() {
+  const loginRedirect = "login.html?redirect=" + encodeURIComponent("course.html?id=" + id);
+  if (!user) {
+    location.href = loginRedirect;
+    return;
+  }
+
+  try {
+    await openRazorpayCheckout({
+      course,
+      user,
+      onSuccess: async (resp) => {
+        showPurchaseSuccessModal(resp.razorpay_payment_id);
+        await load();
+      },
+      onFailure: (err) => {
+        if (!err.cancelled) {
+          alert(err.message || "Payment could not be completed. Please try again.");
+        }
+      }
+    });
+  } catch (err) {
+    if (err.message === "AUTH_REQUIRED") {
+      location.href = loginRedirect;
+    } else {
+      alert("Payment Notice: " + (err.message || err));
+    }
+  }
+}
+
+function showPurchaseSuccessModal(paymentId) {
+  let modal = document.getElementById("purchaseSuccessModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "purchaseSuccessModal";
+    modal.className = "modal-overlay";
+    document.body.appendChild(modal);
+  }
+  modal.innerHTML = `
+    <div class="modal-box" style="text-align:center">
+      <div style="width:68px;height:68px;border-radius:50%;background:#dcfce7;color:#166534;display:grid;place-items:center;font-size:2.2rem;margin:0 auto 16px;border:2px solid #86efac">✓</div>
+      <h2 style="color:var(--maroon);font-size:1.8rem;margin-bottom:8px">Sacred Course Unlocked!</h2>
+      <p style="color:var(--brown);font-size:.95rem;margin-bottom:12px;line-height:1.5">
+        Namaste! You have successfully enrolled in <b>${esc(course.title)}</b>.
+      </p>
+      <div style="background:#fef3c7;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;margin-bottom:20px;font-size:.82rem;color:#92400e;text-align:left">
+        <div><b>Payment ID:</b> <code style="font-size:.78rem">${esc(paymentId || 'N/A')}</code></div>
+        <div style="margin-top:6px">✨ Access is permanently saved to your mobile account. You can log in on any device to continue your learning journey anytime.</div>
+      </div>
+      <button class="btn gold" style="width:100%;padding:12px;font-weight:700" id="btnCloseSuccessModal">Start Learning Now →</button>
+    </div>
+  `;
+  modal.style.display = "flex";
+  document.getElementById("btnCloseSuccessModal").onclick = () => {
+    modal.style.display = "none";
+  };
+}
+
 async function toggleLessonStatus(lessonNum, targetState = null) {
+  if (isPaidCourse && !hasAccess) {
+    await handlePaidEnrollment();
+    return;
+  }
+
   const num = parseInt(lessonNum, 10);
   if (!num) return;
 
@@ -723,12 +1002,32 @@ async function toggleLessonStatus(lessonNum, targetState = null) {
 }
 
 box.addEventListener("click", async e => {
+  // Paywall Unlock buttons
+  const unlockBtn = e.target.closest("#btnPaywallUnlock") || e.target.closest("#btnBuyHero") || e.target.closest("#btnSideUnlock") || e.target.closest("#btnNavUnlock");
+  if (unlockBtn) {
+    await handlePaidEnrollment();
+    return;
+  }
+
   // Enroll buttons
   if (e.target.id === "enroll" || e.target.id === "enrollSide" || e.target.id === "enrollFromNav") {
+    if (isPaidCourse && !hasAccess) {
+      await handlePaidEnrollment();
+      return;
+    }
     e.target.disabled = true;
     e.target.textContent = "Starting Course...";
     await startEnrollment();
     return;
+  }
+
+  // If locked, clicking syllabus items prompts unlock
+  if (isPaidCourse && !hasAccess) {
+    const card = e.target.closest(".lesson-card-item");
+    if (card) {
+      await handlePaidEnrollment();
+      return;
+    }
   }
 
   // Toggle lesson complete button
@@ -764,7 +1063,6 @@ box.addEventListener("click", async e => {
   const card = e.target.closest(".lesson-card-item");
   if (card) {
     if (e.target.classList.contains("lesson-cb")) {
-      // Direct checkbox toggle
       const lNum = e.target.dataset.l;
       await toggleLessonStatus(lNum, e.target.checked);
       return;
