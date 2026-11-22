@@ -38,6 +38,12 @@ const hasRealFirebase = Boolean(
 export const RAZORPAY_KEY_ID = "rzp_test_XXXXXXXXXXXXXXXX";
 
 // -------------------------------------------------------------
+// GOOGLE PLAY STORE CONFIGURATION
+// -------------------------------------------------------------
+// Replace with your published Google Play Store URL
+export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.sgurukulam.app";
+
+// -------------------------------------------------------------
 // DEFAULT DATA SET FOR GURUKULAM
 // -------------------------------------------------------------
 // Courses start clean and empty until the admin adds them from the dashboard
@@ -1121,4 +1127,269 @@ export async function recordCoursePurchase({ course, user, paymentId, orderId = 
 
   return { purchaseData, enrollmentData };
 }
+
+// -------------------------------------------------------------
+// GOOGLE PLAY STORE & WEBVIEW APP INTEGRATION HELPERS
+// -------------------------------------------------------------
+
+/**
+ * Returns true if the user is currently inside the Android/iOS WebView app wrapper.
+ * Checks multiple industry-standard detection methods:
+ * 1. URL parameter: ?source=app, ?app=1, ?app=true, ?platform=android
+ * 2. Persistent storage: localStorage.getItem('sg_in_app') === '1'
+ * 3. Injected WebView JavaScriptInterface: window.AndroidApp / window.SanathanaApp / window.AndroidBridge
+ * 4. PWA / Standalone display mode
+ * 5. Native Android WebView User-Agent tokens (; wv) or custom app user agents
+ */
+export function isInsideMobileApp() {
+  if (typeof window === "undefined" || typeof navigator === "undefined") return false;
+
+  try {
+    // 1. Check URL parameters
+    const params = new URLSearchParams(window.location.search);
+    if (
+      params.get("app") === "true" ||
+      params.get("app") === "1" ||
+      params.get("source") === "app" ||
+      params.get("platform") === "android" ||
+      params.get("webview") === "true"
+    ) {
+      try { localStorage.setItem("sg_in_app", "1"); } catch(e) {}
+      return true;
+    }
+
+    // 2. Check cached state from earlier in the session
+    if (localStorage.getItem("sg_in_app") === "1") {
+      return true;
+    }
+  } catch(e) {}
+
+  // 3. Check JavaScriptInterface injected by Android WebView wrapper
+  if (window.AndroidApp || window.SanathanaApp || window.AndroidBridge) {
+    try { localStorage.setItem("sg_in_app", "1"); } catch(e) {}
+    return true;
+  }
+
+  // 4. Check Standalone / Installed PWA mode
+  if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) {
+    return true;
+  }
+  if (window.navigator && window.navigator.standalone === true) {
+    return true;
+  }
+
+  // 5. Check User-Agent for Android WebView or custom app identifiers
+  const ua = (navigator.userAgent || "").toLowerCase();
+  if (ua.includes("sanathanaapp") || ua.includes("gurukulamapp") || ua.includes("sanathanagurukulam")) {
+    return true;
+  }
+  // Android WebView default signature (; wv)
+  if (/;\s*wv\)/.test(ua) || (/\bversion\/[0-9.]+\s+(?:mobile\/[0-9a-z]+\s+)?chrome\/[0-9.]+/i.test(ua) && !/mobile\s+safari/i.test(ua))) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Initializes the smart Google Play Store banner.
+ * - Suppressed completely if user is inside the WebView app wrapper.
+ * - Suppressed if running on admin pages.
+ * - Suppressed if dismissed by user for the active session.
+ */
+export function initPlayStoreBanner() {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+
+  const inApp = isInsideMobileApp();
+
+  // If in-app, mark documentElement and suppress ALL playstore elements
+  if (inApp) {
+    document.documentElement.classList.add("in-app");
+    const style = document.createElement("style");
+    style.id = "in-app-suppression-styles";
+    style.textContent = `
+      .in-app .playstore-banner,
+      .in-app .playstore-link,
+      .in-app #playStoreBanner,
+      .in-app .app-install-cta,
+      .in-app [data-playstore-only] {
+        display: none !important;
+      }
+    `;
+    if (!document.getElementById("in-app-suppression-styles")) {
+      document.head.appendChild(style);
+    }
+    return;
+  }
+
+  // Skip admin pages
+  if (location.pathname.includes("admin")) return;
+
+  // Check if dismissed in this session
+  if (sessionStorage.getItem("sg_play_dismissed") === "1") return;
+
+  // Only display if banner doesn't already exist
+  if (document.getElementById("playStoreBanner")) return;
+
+  // Insert styles
+  if (!document.getElementById("playStoreBannerStyles")) {
+    const s = document.createElement("style");
+    s.id = "playStoreBannerStyles";
+    s.textContent = `
+      .playstore-banner {
+        position: sticky;
+        top: 0;
+        z-index: 99999;
+        background: linear-gradient(135deg, #2b1106, #4A1F0E);
+        color: #F7E8C8;
+        padding: 9px 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.35);
+        border-bottom: 1.5px solid rgba(217,154,39,.35);
+        font-family: 'Poppins', sans-serif;
+        box-sizing: border-box;
+      }
+      .playstore-banner .ps-close {
+        background: none;
+        border: 0;
+        color: rgba(247,232,200,.65);
+        font-size: 1.25rem;
+        cursor: pointer;
+        padding: 4px 6px;
+        line-height: 1;
+        border-radius: 6px;
+        transition: color .15s, background .15s;
+        flex-shrink: 0;
+      }
+      .playstore-banner .ps-close:hover {
+        color: #fff;
+        background: rgba(255,255,255,.1);
+      }
+      .playstore-banner .ps-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 9px;
+        object-fit: cover;
+        border: 1.5px solid #D99A27;
+        flex-shrink: 0;
+        box-shadow: 0 2px 6px rgba(0,0,0,.3);
+      }
+      .playstore-banner .ps-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .playstore-banner .ps-title {
+        font-size: .88rem;
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .playstore-banner .ps-sub {
+        font-size: .72rem;
+        color: #E8C98F;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .playstore-banner .ps-rating {
+        font-size: .66rem;
+        color: #facc15;
+        font-weight: 600;
+        margin-top: 1px;
+      }
+      .playstore-banner .ps-btn {
+        background: linear-gradient(180deg, #f59e0b, #D99A27);
+        color: #3b1708;
+        font-weight: 700;
+        font-size: .82rem;
+        padding: 7px 14px;
+        border-radius: 20px;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px rgba(0,0,0,.25);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: transform .15s, filter .15s;
+      }
+      .playstore-banner .ps-btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.08);
+      }
+      .playstore-banner .ps-btn svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      @media(max-width: 480px) {
+        .playstore-banner { padding: 8px 10px; gap: 8px; }
+        .playstore-banner .ps-logo { width: 36px; height: 36px; }
+        .playstore-banner .ps-title { font-size: .82rem; }
+        .playstore-banner .ps-sub { font-size: .68rem; }
+        .playstore-banner .ps-btn { font-size: .76rem; padding: 6px 12px; }
+      }
+    `;
+    document.head.appendChild(s);
+  }
+
+  // Create Banner Element
+  const banner = document.createElement("div");
+  banner.id = "playStoreBanner";
+  banner.className = "playstore-banner";
+  banner.innerHTML = `
+    <button class="ps-close" id="psCloseBtn" aria-label="Dismiss banner">✕</button>
+    <img src="images/logo.png" alt="Sanathana Gurukulam" class="ps-logo" onerror="this.onerror=null;this.src='images/hero section.png'">
+    <div class="ps-info">
+      <div class="ps-title">Sanathana Gurukulam</div>
+      <div class="ps-sub">Official Android App · Free</div>
+      <div class="ps-rating">★★★★★ 4.9 on Google Play</div>
+    </div>
+    <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener" class="ps-btn" id="psInstallBtn">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M3.6 2.5C3.3 2.8 3.1 3.3 3.1 3.9v16.2c0 .6.2 1.1.5 1.4l.1.1 9.1-9.1v-.2L3.6 2.5z" fill="#00E676"/>
+        <path d="M16.4 15.9l-3.6-3.6v-.2l3.6-3.6.1.1 4.2 2.4c1.2.7 1.2 1.8 0 2.5l-4.3 2.4z" fill="#FFD600"/>
+        <path d="M12.8 12.3L3.6 21.5c.4.4 1 .4 1.7 0l11.2-6.4-3.7-2.8z" fill="#FF1744"/>
+        <path d="M12.8 12.1l3.7-2.8L5.3 2.9c-.7-.4-1.3-.4-1.7 0l9.2 9.2z" fill="#00B0FF"/>
+      </svg>
+      Install
+    </a>
+  `;
+
+  // Prepend before header/top
+  const header = document.querySelector("header") || document.querySelector(".top");
+  if (header && header.parentNode) {
+    header.parentNode.insertBefore(banner, header);
+  } else {
+    document.body.prepend(banner);
+  }
+
+  // Dismiss action
+  const closeBtn = document.getElementById("psCloseBtn");
+  if (closeBtn) {
+    closeBtn.onclick = () => {
+      sessionStorage.setItem("sg_play_dismissed", "1");
+      banner.style.transition = "transform .2s ease, opacity .2s ease";
+      banner.style.transform = "translateY(-100%)";
+      banner.style.opacity = "0";
+      setTimeout(() => banner.remove(), 220);
+    };
+  }
+}
+
+// Auto-run Play Store banner setup on client-side
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPlayStoreBanner);
+  } else {
+    initPlayStoreBanner();
+  }
+}
+
 
