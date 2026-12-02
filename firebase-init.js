@@ -1066,7 +1066,7 @@ export async function openRazorpayCheckout({ course, user, onSuccess, onFailure 
     currency: "INR",
     name: "Sanathana Gurukulam",
     description: course.title || "Sacred Course Enrollment",
-    image: "images/logo.png",
+    image: "images/gurukulam-logo.jpg",
     prefill: {
       name: user.displayName || user.name || "Sadhaka",
       contact: cleanPhone ? ("+91" + cleanPhone) : "",
@@ -1381,7 +1381,7 @@ export function initPlayStoreBanner() {
   banner.className = "playstore-banner";
   banner.innerHTML = `
     <button class="ps-close" id="psCloseBtn" aria-label="Dismiss banner">✕</button>
-    <img src="images/logo.png" alt="Sanathana Gurukulam" class="ps-logo" onerror="this.onerror=null;this.src='images/hero section.png'">
+    <img src="images/gurukulam-logo.jpg" alt="Sanathana Gurukulam" class="ps-logo" onerror="this.onerror=null;this.src='images/hero section.png'">
     <div class="ps-info">
       <div class="ps-title">Sanathana Gurukulam</div>
       <div class="ps-sub">Official Android App · Free</div>
