@@ -622,18 +622,32 @@ export async function syncLocalProgressToCloud(user) {
   }
 }
 
+const ADMIN_EMAILS = [
+  "sgurukulamonline@gmail.com",
+  "reshwanthreddy.gangula@gmail.com",
+  "admin@gurukulam.org",
+  "admin@sgurukulam.com"
+];
+
+const withTimeout = (promise, ms = 3500) =>
+  Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))
+  ]);
+
 // Create or get the user's profile
 export async function ensureProfile(user) {
   if (!user) return { name: "Guest", role: "learner" };
   const r = ref(db, "users/" + user.uid);
   let p = null;
   try {
-    const snap = await get(r);
-    if (snap.exists() && snap.val()) p = snap.val();
+    const snap = await withTimeout(get(r), 3500);
+    if (snap && snap.exists() && snap.val()) p = snap.val();
   } catch(e) {}
 
+  const emailLower = (user.email || "").trim().toLowerCase();
   const isOwner = Boolean(
-    (user.email && (user.email.toLowerCase() === "reshwanthreddy.gangula@gmail.com" || user.email.toLowerCase() === "admin@gurukulam.org")) ||
+    (emailLower && ADMIN_EMAILS.includes(emailLower)) ||
     user.role === "admin"
   );
 
@@ -646,10 +660,10 @@ export async function ensureProfile(user) {
       role: isOwner ? "admin" : "learner",
       createdAt: Date.now()
     };
-    try { await set(r, p); } catch(e) {}
+    withTimeout(set(r, p), 3000).catch(() => {});
   } else if (isOwner && p.role !== "admin") {
     p.role = "admin";
-    try { await update(r, { role: "admin" }); } catch(e) {}
+    withTimeout(update(r, { role: "admin" }), 3000).catch(() => {});
   }
 
   // Merge and sync any prior guest or offline work into the cloud
@@ -673,7 +687,24 @@ export function requireUser(cb) {
 
 // Strictly guard Admin pages - redirects non-admins or unauthenticated visitors to admin-login.html
 export function requireAdmin(cb) {
+  let resolved = false;
+  const fallbackTimer = setTimeout(() => {
+    if (!resolved) {
+      const mu = getMockUser();
+      if (mu && (mu.role === "admin" || ADMIN_EMAILS.includes((mu.email || "").toLowerCase()))) {
+        resolved = true;
+        cb(mu, mu);
+      } else {
+        location.href = "admin-login.html";
+      }
+    }
+  }, 5500);
+
   onAuthStateChanged(auth, async u => {
+    if (resolved) return;
+    resolved = true;
+    clearTimeout(fallbackTimer);
+
     if (!u) {
       location.href = "admin-login.html";
       return;
@@ -754,8 +785,7 @@ export async function signInAdminWithEmail(emailOrUser, password) {
 
       // Check fallback for owner or master admin
       if (
-        cleanInput.toLowerCase() === "reshwanthreddy.gangula@gmail.com" ||
-        cleanInput.toLowerCase() === "admin@gurukulam.org" ||
+        ADMIN_EMAILS.includes(cleanInput.toLowerCase()) ||
         cleanInput.toLowerCase() === "admin"
       ) {
         const adminUser = {
