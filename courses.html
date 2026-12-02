@@ -444,15 +444,27 @@ function render() {
   }).join("");
 }
 
-// Load data
+// Load data (instant render from cache/defaults, then live Firebase sync)
+try {
+  const cachedRaw = localStorage.getItem("sg_cached_courses");
+  const parsed = cachedRaw ? JSON.parse(cachedRaw) : null;
+  const initList = (Array.isArray(parsed) && parsed.length) ? parsed : DEFAULT_COURSES;
+  allCourses = initList.filter(c => c.published !== false);
+  render();
+} catch (e) {
+  allCourses = DEFAULT_COURSES.filter(c => c.published !== false);
+  render();
+}
+
 (async () => {
   try {
     const cs = await list("courses");
-    allCourses = cs && cs.length ? cs.filter(c => c.published !== false) : [];
-  } catch (err) {
-    allCourses = [];
-  }
-  render();
+    if (cs && cs.length) {
+      try { localStorage.setItem("sg_cached_courses", JSON.stringify(cs)); } catch (e) {}
+      allCourses = cs.filter(c => c.published !== false);
+      render();
+    }
+  } catch (err) {}
 })();
 
 // Search listeners (sync desktop & mobile)

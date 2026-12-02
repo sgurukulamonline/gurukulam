@@ -1074,69 +1074,87 @@ export function getCourseLessonCount(c) {
   return 10;
 }
 
-// Fill a container with published courses (can optionally prioritize pinned courses for home)
-export async function loadCourses(el, limit, onlyPinned = false, showMoreCard = false) {
-  try {
-    let cs = (await list("courses")).filter(c => c.published !== false);
-    const sec = el ? el.closest("section") : null;
+function renderCourseCards(rawCourses, el, limit, onlyPinned = false, showMoreCard = false) {
+  let cs = (rawCourses || []).filter(c => c.published !== false);
+  const sec = el ? el.closest("section") : null;
 
-    if (!cs.length) {
-      if (sec) sec.style.display = "none";
-      if (el) el.innerHTML = "";
-      return;
-    }
-
-    if (sec) sec.style.display = "";
-
-    if (onlyPinned) {
-      // Sort pinned courses first, by pinOrder or releaseTime
-      const pinned = cs.filter(c => c.pinned === true || c.pinned === "true");
-      const others = cs.filter(c => !(c.pinned === true || c.pinned === "true"));
-      pinned.sort((a, b) => (Number(a.pinOrder) || 1) - (Number(b.pinOrder) || 1));
-      others.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      cs = [...pinned, ...others];
-    } else {
-      cs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-    }
-
-    if (limit) cs = cs.slice(0, limit);
-    if (!cs.length || !el) return;
-
-    let html = cs.map(c => {
-      const icon = getCourseIcon(c.id);
-      const lesCount = getCourseLessonCount(c);
-      const isPaid = (c.type === "paid" && Number(c.price) > 0);
-      const priceTag = isPaid 
-        ? `<span class="tag" style="background:#fef08a;color:#854d0e;font-weight:700">🔒 ₹${c.price}</span>` 
-        : `<span class="tag" style="background:#dcfce7;color:#166534;font-weight:700">🟢 Free</span>`;
-      return `<a class="course" href="course.html?id=${encodeURIComponent(c.id)}">
-      ${c.imageUrl ? `<div class="pic"><img src="${esc(c.imageUrl)}" alt="${esc(c.title)}" loading="lazy" onerror="this.onerror=null;this.parentElement.className='pic ph';this.parentElement.innerHTML='${icon}';"></div>` : `<div class="pic ph" style="background:linear-gradient(135deg,#e7a15a,#9a4a1f)">${icon}</div>`}
-      <div class="body">
-        <h3>${esc(c.title)}</h3>
-        <div class="tags">
-          <span class="lessons">${lesCount} Lessons</span>
-          ${priceTag}
-        </div>
-      </div></a>`;
-    }).join("");
-
-    if (showMoreCard) {
-      html += `
-        <a class="course more-card" href="courses.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 18px;background:linear-gradient(135deg,#fcf5e5,#f1dcb0);border:2px dashed var(--maroon);border-radius:16px;min-height:220px;text-decoration:none;transition:transform .25s,box-shadow .25s;">
-          <div style="width:58px;height:58px;border-radius:50%;background:var(--maroon);color:var(--cream);display:grid;place-items:center;font-size:1.7rem;margin-bottom:12px;box-shadow:0 4px 12px rgba(122,46,22,.25);">📚</div>
-          <h3 style="font-size:1.35rem;color:var(--maroon);margin-bottom:6px;">More Courses</h3>
-          <p style="font-size:.82rem;color:var(--brown);margin-bottom:14px;line-height:1.4">Explore our complete sacred curriculum &amp; divine wisdom lectures</p>
-          <span style="font-weight:600;font-size:.86rem;color:var(--maroon);background:rgba(255,255,255,.6);padding:6px 16px;border-radius:20px;border:1px solid var(--maroon)">View All Courses →</span>
-        </a>
-      `;
-    }
-
-    el.innerHTML = html;
-  } catch (e) {
-    console.warn("Could not load courses from database:", e.code || e);
-    const sec = el ? el.closest("section") : null;
+  if (!cs.length) {
     if (sec) sec.style.display = "none";
     if (el) el.innerHTML = "";
+    return;
+  }
+
+  if (sec) sec.style.display = "";
+
+  if (onlyPinned) {
+    const pinned = cs.filter(c => c.pinned === true || c.pinned === "true");
+    const others = cs.filter(c => !(c.pinned === true || c.pinned === "true"));
+    pinned.sort((a, b) => (Number(a.pinOrder) || 1) - (Number(b.pinOrder) || 1));
+    others.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    cs = [...pinned, ...others];
+  } else {
+    cs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  }
+
+  if (limit) cs = cs.slice(0, limit);
+  if (!cs.length || !el) return;
+
+  let html = cs.map(c => {
+    const icon = getCourseIcon(c.id);
+    const lesCount = getCourseLessonCount(c);
+    const isPaid = (c.type === "paid" && Number(c.price) > 0);
+    const priceTag = isPaid
+      ? `<span class="tag" style="background:#fef08a;color:#854d0e;font-weight:700">🔒 ₹${c.price}</span>`
+      : `<span class="tag" style="background:#dcfce7;color:#166534;font-weight:700">🟢 Free</span>`;
+    return `<a class="course" href="course.html?id=${encodeURIComponent(c.id)}">
+    ${c.imageUrl ? `<div class="pic"><img src="${esc(c.imageUrl)}" alt="${esc(c.title)}" loading="lazy" onerror="this.onerror=null;this.parentElement.className='pic ph';this.parentElement.innerHTML='${icon}';"></div>` : `<div class="pic ph" style="background:linear-gradient(135deg,#e7a15a,#9a4a1f)">${icon}</div>`}
+    <div class="body">
+      <h3>${esc(c.title)}</h3>
+      <div class="tags">
+        <span class="lessons">${lesCount} Lessons</span>
+        ${priceTag}
+      </div>
+    </div></a>`;
+  }).join("");
+
+  if (showMoreCard) {
+    html += `
+      <a class="course more-card" href="courses.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 18px;background:linear-gradient(135deg,#fcf5e5,#f1dcb0);border:2px dashed var(--maroon);border-radius:16px;min-height:220px;text-decoration:none;transition:transform .25s,box-shadow .25s;">
+        <div style="width:58px;height:58px;border-radius:50%;background:var(--maroon);color:var(--cream);display:grid;place-items:center;font-size:1.7rem;margin-bottom:12px;box-shadow:0 4px 12px rgba(122,46,22,.25);">📚</div>
+        <h3 style="font-size:1.35rem;color:var(--maroon);margin-bottom:6px;">More Courses</h3>
+        <p style="font-size:.82rem;color:var(--brown);margin-bottom:14px;line-height:1.4">Explore our complete sacred curriculum &amp; divine wisdom lectures</p>
+        <span style="font-weight:600;font-size:.86rem;color:var(--maroon);background:rgba(255,255,255,.6);padding:6px 16px;border-radius:20px;border:1px solid var(--maroon)">View All Courses →</span>
+      </a>
+    `;
+  }
+
+  el.innerHTML = html;
+}
+
+// Fill a container with published courses (renders cached/default courses immediately, then syncs live)
+export async function loadCourses(el, limit, onlyPinned = false, showMoreCard = false) {
+  if (!el) return;
+
+  // 1. Instant render from cache or DEFAULT_COURSES (0ms delay, works even in slow WebViews)
+  let initialCourses = [...DEFAULT_COURSES];
+  try {
+    const cachedRaw = localStorage.getItem("sg_cached_courses");
+    if (cachedRaw) {
+      const parsed = JSON.parse(cachedRaw);
+      if (Array.isArray(parsed) && parsed.length) initialCourses = parsed;
+    }
+  } catch (e) {}
+  renderCourseCards(initialCourses, el, limit, onlyPinned, showMoreCard);
+
+  // 2. Live sync from Firebase in background with timeout protection
+  try {
+    const fresh = await withTimeout(list("courses"), 4500);
+    if (Array.isArray(fresh) && fresh.length) {
+      try { localStorage.setItem("sg_cached_courses", JSON.stringify(fresh)); } catch (e) {}
+      renderCourseCards(fresh, el, limit, onlyPinned, showMoreCard);
+    }
+  } catch (e) {
+    console.warn("Using instant cached/default courses (live sync delayed):", e.message || e);
   }
 }
 
