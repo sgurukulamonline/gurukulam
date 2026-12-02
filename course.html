@@ -557,7 +557,7 @@ async function load() {
   }
 
   const snap = await get(ref(db, "courses/" + id));
-  course = snap.val();
+  course = snap.val() || DEFAULT_COURSES.find(c => c.id === id) || null;
 
   if (!course) {
     box.innerHTML = `<div style="text-align:center;padding:40px">
