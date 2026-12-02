@@ -1476,6 +1476,23 @@ export async function fetchYouTubePlaylist(playlistUrl, customApiKey = "") {
   const rawKey = String(customApiKey || YOUTUBE_API_KEY || "").trim();
   const apiKey = /^AIza[0-9A-Za-z_-]{20,}$/.test(rawKey) ? rawKey : "";
 
+  // 0. Instant full-playlist cache for known Gurukulam playlists (no API key needed)
+  if (!apiKey && playlistId === "PLGHF4Aplw4Gwvsj_gNMh0QPYFpticfbKr") {
+    try {
+      const localRes = await fetch("./data/sanskrit-learning.json");
+      if (localRes.ok) {
+        const localData = await localRes.json();
+        if (Array.isArray(localData.items) && localData.items.length) {
+          return {
+            source: "curated_playlist",
+            alreadyChronological: true,
+            ...localData
+          };
+        }
+      }
+    } catch (e) {}
+  }
+
   // 1. Primary: Official YouTube Data API v3
   if (apiKey) {
     let playlistTitle = "";

@@ -248,6 +248,7 @@ input,select,textarea{font:inherit;padding:10px 14px;border:1px solid var(--line
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <input type="text" id="ytPlaylistUrl" name="yt_playlist_url_field" autocomplete="off" placeholder="Paste YouTube Playlist URL (e.g. https://www.youtube.com/playlist?list=PL...)" style="flex:1;min-width:240px">
             <button type="button" class="btn sm" id="btnImportPlaylist" style="white-space:nowrap">📥 Fetch &amp; Make Lessons</button>
+            <button type="button" class="btn sm gold" id="btnQuickSanskrit" style="white-space:nowrap">⚡ Load Sanskrit Playlist (28 Videos)</button>
           </div>
           <div id="ytApiKeyBox" style="display:none;margin-top:10px;padding:10px 12px;background:#fff;border-radius:10px;border:1px solid var(--line)">
             <label style="font-size:.75rem;font-weight:600;color:var(--maroon);display:block;margin-bottom:4px">YouTube Data API v3 Key (Needed for playlists with 15+ videos &amp; full descriptions)</label>
@@ -370,6 +371,13 @@ $("btnSaveYtKey")?.addEventListener("click", async () => {
   }
 });
 
+$("btnQuickSanskrit")?.addEventListener("click", () => {
+  if ($("ytPlaylistUrl")) {
+    $("ytPlaylistUrl").value = "https://youtube.com/playlist?list=PLGHF4Aplw4Gwvsj_gNMh0QPYFpticfbKr";
+  }
+  $("btnImportPlaylist")?.click();
+});
+
 // Import YouTube Playlist Handler
 $("btnImportPlaylist")?.addEventListener("click", async () => {
   const url = ($("ytPlaylistUrl")?.value || "").trim();
@@ -398,7 +406,10 @@ $("btnImportPlaylist")?.addEventListener("click", async () => {
   try {
     const result = await fetchYouTubePlaylist(url, keyToUse);
     let items = result.items || [];
-    if ($("ytReverseOrder")?.checked) {
+    const wantOldestFirst = Boolean($("ytReverseOrder")?.checked);
+    if (result.alreadyChronological) {
+      if (!wantOldestFirst) items = [...items].reverse();
+    } else if (wantOldestFirst) {
       items = [...items].reverse();
     }
 
