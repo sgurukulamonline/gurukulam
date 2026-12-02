@@ -259,6 +259,9 @@ input,select,textarea{font:inherit;padding:10px 14px;border:1px solid var(--line
           </div>
           <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.8rem;color:var(--brown)">
             <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;width:auto">
+              <input type="checkbox" id="ytReverseOrder" checked style="width:auto"> 🔄 Episode 1 / Oldest First (Reverse playlist order)
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;width:auto">
               <input type="checkbox" id="ytIncludeDesc" checked style="width:auto"> Include video descriptions as Lesson Matter
             </label>
             <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;width:auto">
@@ -266,6 +269,10 @@ input,select,textarea{font:inherit;padding:10px 14px;border:1px solid var(--line
             </label>
           </div>
           <div id="ytImportStatus" style="display:none;margin-top:10px;padding:8px 12px;border-radius:8px;font-size:.82rem"></div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+          <button type="button" class="btn ghost sm" id="btnReverseLessons" style="font-size:.76rem">🔁 Reverse Lesson Order (1 ↔ Last)</button>
         </div>
 
         <div id="cLessonsContainer" style="display:grid;gap:14px"></div>
@@ -390,7 +397,10 @@ $("btnImportPlaylist")?.addEventListener("click", async () => {
 
   try {
     const result = await fetchYouTubePlaylist(url, keyToUse);
-    const items = result.items || [];
+    let items = result.items || [];
+    if ($("ytReverseOrder")?.checked) {
+      items = [...items].reverse();
+    }
 
     if (currentLessons.length > 0) {
       const replace = confirm(`This course already has ${currentLessons.length} lesson(s).\n\nClick OK to REPLACE them with the ${items.length} playlist videos.\nClick Cancel to APPEND them after existing lessons.`);
@@ -453,7 +463,7 @@ $("btnImportPlaylist")?.addEventListener("click", async () => {
       statusEl.style.background = "#dcfce7";
       statusEl.style.color = "#166534";
       const extraNote = result.source === "rss_fallback"
-        ? " (Imported via public feed — up to 15 latest videos. Add a free YouTube API Key above for playlists with 15+ videos & full descriptions.)"
+        ? ` (Imported ${items.length} latest videos via public feed. To import ALL videos in playlists with 10+ videos, click '🔑 YouTube API Key' above and paste a free YouTube Data API v3 Key.)`
         : "";
       statusEl.innerHTML = `✅ Successfully imported <b>${items.length} videos</b> with thumbnails, headings &amp; descriptions! Review below and click <b>Save Course &amp; Lessons</b>.${extraNote}`;
     }
@@ -491,6 +501,13 @@ $("btnAddLesson")?.addEventListener("click", () => {
     duration: "15 mins",
     blocks: []
   });
+  renderLessonsBuilder();
+});
+
+// Reverse Lesson Order (1 <-> Last)
+$("btnReverseLessons")?.addEventListener("click", () => {
+  if (currentLessons.length < 2) return;
+  currentLessons.reverse();
   renderLessonsBuilder();
 });
 
