@@ -166,11 +166,11 @@ input,select,textarea{font:inherit;padding:10px 14px;border:1px solid var(--line
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
           <label style="display:flex;align-items:center;gap:10px;background:#fff;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer;font-size:.9rem">
             <input type="checkbox" name="courseAges" value="kids" class="course-age-cb" checked style="width:auto">
-            <span>👶 <b>Kids Section</b> (Ages 5–15)</span>
+            <span>👶 <b>Kids Section</b> (Ages 3–15)</span>
           </label>
           <label style="display:flex;align-items:center;gap:10px;background:#fff;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer;font-size:.9rem">
             <input type="checkbox" name="courseAges" value="adults" class="course-age-cb" checked style="width:auto">
-            <span>🕉️ <b>Adults Section</b> (Ages 16+)</span>
+            <span>🕉️ <b>Adults Section</b> (Ages 15+)</span>
           </label>
         </div>
       </div>
@@ -857,8 +857,8 @@ async function load() {
       const hasKidsTag = rawAges.some(a => ['kids','bala'].includes(String(a).toLowerCase()));
       const hasAdultsTag = rawAges.some(a => ['adults','yuva','sadhaka','jnana','all'].includes(String(a).toLowerCase()));
       const ageParts = [];
-      if (hasKidsTag) ageParts.push('Kids (5–15)');
-      if (hasAdultsTag) ageParts.push('Adults (16+)');
+      if (hasKidsTag) ageParts.push('Kids (3–15)');
+      if (hasAdultsTag) ageParts.push('Adults (15+)');
       const ageLabels = ageParts.length ? ageParts.join(', ') : 'All Ages';
 
       const lessonsSummary = Array.isArray(c.lessons) && c.lessons.length

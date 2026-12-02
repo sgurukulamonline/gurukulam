@@ -434,8 +434,8 @@ footer .footer-links a:hover{color:var(--gold)}
         <label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:4px;color:var(--brown)">Primary Learning Track</label>
         <select id="epTrack" style="width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--brown)">
           <option value="All">All Gurukulam Courses</option>
-          <option value="Kids">👶 Kids Section (Ages 5–15)</option>
-          <option value="Adults">🕉️ Adults Section (Ages 16+)</option>
+          <option value="Kids">👶 Kids Section (Ages 3–15)</option>
+          <option value="Adults">🕉️ Adults Section (Ages 15+)</option>
         </select>
       </div>
       <div>
@@ -882,14 +882,14 @@ function setTrack(track, saveToCloud = true) {
   // Update subtext labels
   const topSub = $("trackBannerSub");
   if (topSub) {
-    if (track === "kids") topSub.textContent = "Showing courses for Kids (Ages 5–15)";
-    else if (track === "adults") topSub.textContent = "Showing courses for Adults (Ages 16+)";
+    if (track === "kids") topSub.textContent = "Showing courses for Kids (Ages 3–15)";
+    else if (track === "adults") topSub.textContent = "Showing courses for Adults (Ages 15+)";
     else topSub.textContent = "Showing all courses (Both Kids & Adults)";
   }
   const catSub = $("catalogSub");
   if (catSub) {
-    if (track === "kids") catSub.textContent = "Showing curated lessons for Kids (Ages 5–15)";
-    else if (track === "adults") catSub.textContent = "Showing spiritual lessons for Adults (Ages 16+)";
+    if (track === "kids") catSub.textContent = "Showing curated lessons for Kids (Ages 3–15)";
+    else if (track === "adults") catSub.textContent = "Showing spiritual lessons for Adults (Ages 15+)";
     else catSub.textContent = "Showing all Gurukulam courses (Both Kids & Adults)";
   }
 
