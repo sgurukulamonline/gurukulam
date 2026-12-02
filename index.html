@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sanathana Gurukulam – Learn • Practice • Live</title>
+<script>
+  try {
+    if (sessionStorage.getItem('sg_intro_shown') === '1' && !new URLSearchParams(location.search).has('intro')) {
+      document.documentElement.classList.add('sg-intro-skip');
+    }
+  } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
@@ -358,7 +365,8 @@ footer p{font-size:.82rem;opacity:.8;margin-top:6px}
   opacity: 0;
   transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.75s ease;
 }
-#sgIntroOverlay.intro-hidden {
+#sgIntroOverlay.intro-hidden,
+html.sg-intro-skip #sgIntroOverlay {
   display: none !important;
 }
 
@@ -1513,14 +1521,21 @@ document.getElementById("btnHomeMarkRead")?.addEventListener("click", () => {
     }, 4500);
   }
 
-  // Check navigation history (only show on initial entrance or ?intro=1)
-  const isInternalNav = document.referrer && document.referrer.includes(location.host) && sessionStorage.getItem('sg_intro_shown');
-  if (isInternalNav && !new URLSearchParams(location.search).has('intro')) {
+  // Show intro only once per browser/app session (until closed and reopened) or if ?intro=1
+  const alreadyShown = sessionStorage.getItem('sg_intro_shown') === '1';
+  if (alreadyShown && !new URLSearchParams(location.search).has('intro')) {
     introOverlay.classList.add('intro-hidden');
   } else {
+    document.documentElement.classList.remove('sg-intro-skip');
     startIntro();
     sessionStorage.setItem('sg_intro_shown', '1');
   }
+
+  window.addEventListener('pageshow', () => {
+    if (sessionStorage.getItem('sg_intro_shown') === '1' && !new URLSearchParams(location.search).has('intro')) {
+      introOverlay.classList.add('intro-hidden');
+    }
+  });
 })();
 
 </script>
