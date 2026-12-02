@@ -167,6 +167,8 @@ html,body{overflow-x:hidden;max-width:100%}
   </span>
 </div>
 
+<div id="adminLoading" style="text-align:center;padding:60px 20px;color:var(--muted);font-size:.95rem">⏳ Verifying Admin Session…</div>
+
 <div class="wrap" id="wrap" hidden>
   <h1>Admin Dashboard</h1>
   <p class="muted" style="margin-bottom:20px">Click on any management box below to open its dedicated page, add content, and configure live updates.</p>
@@ -265,6 +267,8 @@ $("out").onclick = adminLogout;
 // Strict Admin authentication guard
 requireAdmin((u, p) => {
   me = u;
+  const loader = $("adminLoading");
+  if (loader) loader.style.display = "none";
   $("wrap").hidden = false;
   load();
 });
