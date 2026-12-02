@@ -13,7 +13,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Serif+Telugu:wght@600;700&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
 <style>
 
 :root{
@@ -32,6 +32,11 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .te{font-family:'Noto Sans Telugu',sans-serif}
+html[lang="te"] body{font-family:'Noto Sans Telugu','Poppins',sans-serif}
+html[lang="te"] h1,html[lang="te"] h2,html[lang="te"] h3,html[lang="te"] .logo b,html[lang="te"] .path h3{
+  font-family:'Noto Serif Telugu','Noto Sans Telugu',serif;
+  letter-spacing:0;
+}
 
 /* Header */
 header{
@@ -824,10 +829,10 @@ html.sg-intro-skip #sgIntroOverlay {
   </div>
 
     <section id="paths"><div class="wrap">
-    <div class="sec-h"><div><h2 id="pathsH2" data-i18n="pathsH2">Choose Your Learning Path</h2><p id="pathsSub" data-i18n="pathsSub">Select your section (Kids or Adults) to get a personalized experience</p></div></div>
+    <div class="sec-h"><div><h2 id="pathsH2" data-i18n="pathsH2">Choose Your Learning Path</h2><p id="pathsSub" data-i18n="pathsSub">Select your section (Kids or Yuva) to get a personalized experience</p></div></div>
     <div class="paths" id="pathsGrid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
       <a class="path p1" href="courses.html?path=kids"><div class="pic"><img src="images/Bala%20Gurukulam.png" alt="Kids Gurukulam" loading="lazy"></div><div class="body"><h3 data-i18n="kidsTitle">Kids Gurukulam</h3><div class="age" data-i18n="kidsAge">Ages 3 – 15</div><p class="te" data-i18n="kidsTag">Values • Tradition • Stories<br>Joyfully</p></div><span class="go">→</span></a>
-      <a class="path p3" href="courses.html?path=adults"><div class="pic"><img src="images/adults-gurukulam.jpg" alt="Adults Gurukulam" loading="lazy"></div><div class="body"><h3 data-i18n="adultsTitle">Adults Gurukulam</h3><div class="age" data-i18n="adultsAge">Ages 15+</div><p class="te" data-i18n="adultsTag">Spirituality • Practice • Gita Meditation<br>Life Values</p></div><span class="go">→</span></a>
+      <a class="path p3" href="courses.html?path=adults"><div class="pic"><img src="images/adults-gurukulam.jpg" alt="Yuva Gurukulam" loading="lazy"></div><div class="body"><h3 data-i18n="adultsTitle">Yuva Gurukulam</h3><div class="age" data-i18n="adultsAge">Ages 15+</div><p class="te" data-i18n="adultsTag">Spirituality • Practice • Gita Meditation<br>Life Values</p></div><span class="go">→</span></a>
     </div>
   </div></section>
 
@@ -1391,11 +1396,11 @@ const homeI18n = {
     heroH1: "ప్రాచీన జ్ఞానం<br>ఆధునిక అభ్యాసం<br>శాశ్వత విలువలు",
     heroSub: "భారతీయ జీవిత విధానం తరతరాలకు…",
     pathsH2: "మీ అభ్యాస మార్గాన్ని ఎంచుకోండి",
-    pathsSub: "వ్యక్తిగత అనుభవాన్ని పొందడానికి మీ విభాగాన్ని (పిల్లలు లేదా పెద్దలు) ఎంచుకోండి",
+    pathsSub: "వ్యక్తిగత అనుభవాన్ని పొందడానికి మీ విభాగాన్ని (పిల్లలు లేదా యువ) ఎంచుకోండి",
     kidsTitle: "బాల గురుకులం",
     kidsAge: "వయస్సు 3 – 15",
     kidsTag: "సంస్కారం • సంప్రదాయం • కథలు<br>సంతోషంగా",
-    adultsTitle: "పెద్దల గురుకులం",
+    adultsTitle: "యువ గురుకులం",
     adultsAge: "వయస్సు 15+",
     adultsTag: "ఆధ్యాత్మికం • సాధన • గీతా ధ్యానం<br>జీవన విలువలు",
     liveTitle: "లైవ్ తరగతులు",
@@ -1427,11 +1432,11 @@ const homeI18n = {
     heroH1: "Ancient Wisdom<br>Modern Learning<br>Timeless Values",
     heroSub: "Indian way of life for generations…",
     pathsH2: "Choose Your Learning Path",
-    pathsSub: "Select your section (Kids or Adults) to get a personalized experience",
+    pathsSub: "Select your section (Kids or Yuva) to get a personalized experience",
     kidsTitle: "Kids Gurukulam",
     kidsAge: "Ages 3 – 15",
     kidsTag: "Values • Tradition • Stories<br>Joyfully",
-    adultsTitle: "Adults Gurukulam",
+    adultsTitle: "Yuva Gurukulam",
     adultsAge: "Ages 15+",
     adultsTag: "Spirituality • Practice • Gita Meditation<br>Life Values",
     liveTitle: "Live Classes",
@@ -1451,6 +1456,7 @@ const homeI18n = {
 };
 
 function applyHomeLang(l) {
+  document.documentElement.lang = (l === "te") ? "te" : "en";
   const dict = homeI18n[l] || homeI18n.en;
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
