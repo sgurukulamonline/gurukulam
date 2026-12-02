@@ -41,12 +41,17 @@ header{
   border-bottom:1px solid var(--line);
   padding:max(10px, env(safe-area-inset-top, 10px)) clamp(20px, 3.5vw, 48px) 10px clamp(20px, 3.5vw, 48px);
 }
-.bar{display:flex;align-items:center;justify-content:space-between;min-height:68px;height:auto;padding:4px 6px;max-width:1320px;margin:0 auto;box-sizing:border-box}
+.bar{display:flex;align-items:center;gap:16px;min-height:68px;height:auto;padding:4px 6px;max-width:1320px;margin:0 auto;box-sizing:border-box}
 .logo{display:flex;align-items:center;gap:10px;margin-left:4px;flex-shrink:0}
 .logo svg{width:44px;height:44px;flex-shrink:0}
+.logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .logo span{display:flex;flex-direction:column;justify-content:center;padding-top:2px}
 .logo b{font-family:'Cormorant Garamond',serif;font-size:1.38rem;color:var(--maroon);line-height:1.06;display:block}
 .logo small{font-size:.54rem;letter-spacing:.16em;color:var(--muted);margin-top:2px;display:block}
+nav.top{display:none;gap:22px;font-size:.9rem;font-weight:500;margin-left:18px}
+nav.top a{transition:color .15s ease;white-space:nowrap}
+nav.top a:hover{color:var(--gold)}
+@media(min-width:900px){nav.top{display:flex}}
 .header-right{display:flex;align-items:center;gap:12px;margin-left:auto}
 .lang{display:flex;border:1px solid var(--maroon);border-radius:20px;overflow:hidden;font-size:.78rem;flex-shrink:0}
 .lang button{padding:5px 12px}
@@ -735,6 +740,12 @@ html.sg-intro-skip #sgIntroOverlay {
       <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="14" r="9" fill="#D99A27"/><path d="M24 4c3 4 3 8 0 12-3-4-3-8 0-12z" fill="#7A2E16"/><path d="M4 22c8-3 14-1 20 4 6-5 12-7 20-4v18c-8-3-14-1-20 4-6-5-12-7-20-4z" fill="#7A2E16"/><path d="M24 26v18" stroke="#F7E8C8" stroke-width="2"/></svg>
       <span><b>Sanathana<br>Gurukulam</b><small>LEARN • PRACTICE • LIVE</small></span>
     </a>
+    <nav class="top" aria-label="Main">
+      <a href="index.html" style="color:var(--maroon);font-weight:600">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="live.html">Live Classes</a>
+      <a href="#community">Community</a>
+    </nav>
     <div class="header-right">
       <div class="lang" role="group" aria-label="Language"><button class="on te" data-l="te">తెలుగు</button><button data-l="en">English</button></div>
       <button id="homeNotifBtn" title="Notifications" aria-label="Notifications" style="background:none;border:0;color:var(--maroon);font-size:1.3rem;cursor:pointer;position:relative;padding:4px 6px;display:inline-flex;align-items:center;justify-content:center">
