@@ -781,13 +781,13 @@ html.sg-intro-skip #sgIntroOverlay {
       <span><b>Sanathana<br>Gurukulam</b><small>LEARN • PRACTICE • LIVE</small></span>
     </a>
     <nav class="top" aria-label="Main">
-      <a href="index.html" style="color:var(--maroon);font-weight:600">Home</a>
-      <a href="courses.html">Courses</a>
-      <a href="live.html">Live Classes</a>
-      <a href="#community">Community</a>
+      <a href="index.html" style="color:var(--maroon);font-weight:600" data-i18n="navHome">Home</a>
+      <a href="courses.html" data-i18n="navCourses">Courses</a>
+      <a href="live.html" data-i18n="navLive">Live Classes</a>
+      <a href="#community" data-i18n="navComm">Community</a>
     </nav>
     <div class="header-right">
-      <div class="lang" role="group" aria-label="Language"><button class="on te" data-l="te">తెలుగు</button><button data-l="en">English</button></div>
+      <div class="lang" role="group" aria-label="Language"><button class="te" data-l="te">తెలుగు</button><button class="on" data-l="en">English</button></div>
       <button id="homeNotifBtn" title="Notifications" aria-label="Notifications" style="background:none;border:0;color:var(--maroon);font-size:1.3rem;cursor:pointer;position:relative;padding:4px 6px;display:inline-flex;align-items:center;justify-content:center">
         <span>🔔</span>
         <span id="homeNotifBadge" style="display:none;position:absolute;top:0;right:0px;background:#e11d48;color:#fff;font-size:.65rem;font-weight:700;padding:1px 5px;border-radius:10px;line-height:1.1;border:1.5px solid #fff">0</span>
@@ -798,7 +798,7 @@ html.sg-intro-skip #sgIntroOverlay {
 </header>
 
 <div class="wisdom-top-bar" id="topWisdomBar" aria-live="polite">
-  <span class="wisdom-top-badge">✨ Today's Wisdom</span>
+  <span class="wisdom-top-badge" data-i18n="wisdomBadge">✨ Today's Wisdom</span>
   <div class="wisdom-top-track" id="topWisdomTrack">
     <span class="wisdom-top-text" id="topWisdomText"></span>
   </div>
@@ -809,11 +809,11 @@ html.sg-intro-skip #sgIntroOverlay {
     <div class="wrap in">
       <a href="https://calendar.sannivesham.com" target="_blank" rel="noopener" class="hero-calendar-box">
         <span>📅</span>
-        <span>Calendar</span>
+        <span data-i18n="calText">Calendar</span>
         <span style="opacity:.8">→</span>
       </a>
-      <h1 id="heroH1">Ancient Wisdom<br>Modern Learning<br>Timeless Values</h1>
-      <p class="te" id="heroSub">భారతీయ జీవిత విధానం తరతరాలకు…</p>
+      <h1 id="heroH1" data-i18n="heroH1">Ancient Wisdom<br>Modern Learning<br>Timeless Values</h1>
+      <p class="te" id="heroSub" data-i18n="heroSub">Indian way of life for generations…</p>
       <div class="rule"></div>
       <div class="hero-actions">
         <button class="hero-play-btn" id="btnStory" aria-label="Watch Video Story" title="Watch Video Story">
@@ -824,44 +824,44 @@ html.sg-intro-skip #sgIntroOverlay {
   </div>
 
     <section id="paths"><div class="wrap">
-    <div class="sec-h"><div><h2 id="pathsH2">Choose Your Learning Path</h2><p id="pathsSub">Select your section (Kids or Adults) to get a personalized experience</p></div></div>
+    <div class="sec-h"><div><h2 id="pathsH2" data-i18n="pathsH2">Choose Your Learning Path</h2><p id="pathsSub" data-i18n="pathsSub">Select your section (Kids or Adults) to get a personalized experience</p></div></div>
     <div class="paths" id="pathsGrid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
-      <a class="path p1" href="courses.html?path=kids"><div class="pic"><img src="images/Bala%20Gurukulam.png" alt="Kids Gurukulam" loading="lazy"></div><div class="body"><h3>Kids Gurukulam</h3><div class="age">Ages 3 – 15</div><p class="te">సంస్కారం • సంప్రదాయం • కథలు<br>సంతోషంగా</p></div><span class="go">→</span></a>
-      <a class="path p3" href="courses.html?path=adults"><div class="pic"><img src="images/adults-gurukulam.jpg" alt="Adults Gurukulam" loading="lazy"></div><div class="body"><h3>Adults Gurukulam</h3><div class="age">Ages 15+</div><p class="te">ఆధ్యాత్మికం • సాధన • గీతా ధ్యానం<br>జీవన విలువలు</p></div><span class="go">→</span></a>
+      <a class="path p1" href="courses.html?path=kids"><div class="pic"><img src="images/Bala%20Gurukulam.png" alt="Kids Gurukulam" loading="lazy"></div><div class="body"><h3 data-i18n="kidsTitle">Kids Gurukulam</h3><div class="age" data-i18n="kidsAge">Ages 3 – 15</div><p class="te" data-i18n="kidsTag">Values • Tradition • Stories<br>Joyfully</p></div><span class="go">→</span></a>
+      <a class="path p3" href="courses.html?path=adults"><div class="pic"><img src="images/adults-gurukulam.jpg" alt="Adults Gurukulam" loading="lazy"></div><div class="body"><h3 data-i18n="adultsTitle">Adults Gurukulam</h3><div class="age" data-i18n="adultsAge">Ages 15+</div><p class="te" data-i18n="adultsTag">Spirituality • Practice • Gita Meditation<br>Life Values</p></div><span class="go">→</span></a>
     </div>
   </div></section>
 
   <section id="live" style="display:none"><div class="wrap">
     <div class="sec-h" id="liveSecHeader">
-      <h2 id="liveSecTitle">Live Classes</h2>
-      <a id="liveViewAll" href="live.html">View All →</a>
+      <h2 id="liveSecTitle" data-i18n="liveTitle">Live Classes</h2>
+      <a id="liveViewAll" href="live.html" data-i18n="viewAll">View All →</a>
     </div>
     <div class="live-grid" id="liveGrid"></div>
   </div></section>
 
   <section id="courses" style="display:none"><div class="wrap">
-    <div class="sec-h"><h2>Courses</h2><a href="courses.html">View All →</a></div>
+    <div class="sec-h"><h2 data-i18n="coursesTitle">Courses</h2><a href="courses.html" data-i18n="viewAll">View All →</a></div>
     <div class="courses" id="popularCourses">
       <p class="muted" style="grid-column:1/-1;text-align:center;padding:30px">Loading courses…</p>
     </div>
   </div></section>
 
   <section id="community"><div class="wrap">
-    <div class="sec-h"><div><h2>Community</h2><p>Learn together — ask, share and discuss in the Gurukulam community</p></div></div>
+    <div class="sec-h"><div><h2 data-i18n="commTitle">Community</h2><p data-i18n="commSub">Learn together — ask, share and discuss in the Gurukulam community</p></div></div>
     <div class="community">
       <div class="chat">
         <div class="chat-h">
-          <div><b>🕉️ Gurukulam Community</b><br><small>Active learners &amp; seekers • Open spiritual discussion</small></div>
+          <div><b data-i18n="commChatTitle">🕉️ Gurukulam Community</b><br><small data-i18n="commChatSub">Active learners &amp; seekers • Open spiritual discussion</small></div>
           <span aria-hidden="true">🪔</span>
         </div>
         <div class="msgs" id="msgs"></div>
         <form class="compose" id="chatForm">
           <input id="chatIn" placeholder="Write a message to the community…" aria-label="Message" required>
-          <button type="submit">Send</button>
+          <button type="submit" data-i18n="sendBtn">Send</button>
         </form>
         <div id="chatAuthGate" style="display:none;padding:16px;text-align:center;background:var(--card);border-top:1px solid var(--line)">
-          <p style="font-size:.88rem;color:var(--brown);margin-bottom:8px">📱 Sign in with your mobile number to participate in community discussions</p>
-          <a class="btn gold sm" href="login.html?redirect=index.html%23community" style="font-weight:600;display:inline-flex;align-items:center;gap:6px">📱 Login with Mobile Number</a>
+          <p style="font-size:.88rem;color:var(--brown);margin-bottom:8px" data-i18n="chatGateText">📱 Sign in with your mobile number to participate in community discussions</p>
+          <a class="btn gold sm" href="login.html?redirect=index.html%23community" style="font-weight:600;display:inline-flex;align-items:center;gap:6px" data-i18n="chatGateBtn">📱 Login with Mobile Number</a>
         </div>
         <div id="chatBlockedGate" style="display:none;padding:14px;text-align:center;background:#fee2e2;border-top:1px solid #ef4444;color:#991b1b;font-size:.88rem;font-weight:600">
           🚫 Your community messaging privileges have been suspended.
@@ -902,22 +902,22 @@ html.sg-intro-skip #sgIntroOverlay {
 
 <footer>
   <div class="wrap">
-    <h3>Sanathana Gurukulam</h3>
-    <p>Ancient wisdom • Modern learning • Timeless values</p>
+    <h3 data-i18n="brandTitle">Sanathana Gurukulam</h3>
+    <p data-i18n="footerTag">Ancient wisdom • Modern learning • Timeless values</p>
     <div class="footer-links">
-      <a href="index.html">Home</a>
+      <a href="index.html" data-i18n="navHome">Home</a>
       <span style="opacity:0.4">•</span>
-      <a href="courses.html">Courses</a>
+      <a href="courses.html" data-i18n="navCourses">Courses</a>
       <span style="opacity:0.4">•</span>
-      <a href="live.html">Live Classes</a>
+      <a href="live.html" data-i18n="navLive">Live Classes</a>
       <span style="opacity:0.4">•</span>
-      <a href="#community">Community</a>
+      <a href="#community" data-i18n="navComm">Community</a>
       <span style="opacity:0.4">•</span>
-      <a href="privacy.html" style="font-weight:600">Privacy Policy</a>
+      <a href="privacy.html" style="font-weight:600" data-i18n="navPrivacy">Privacy Policy</a>
       <span style="opacity:0.4">•</span>
-      <a href="delete-account.html" style="font-weight:600">Account Deletion</a>
+      <a href="delete-account.html" style="font-weight:600" data-i18n="navDelete">Account Deletion</a>
       <span style="opacity:0.4">•</span>
-      <a href="mailto:sgurukulamonline@gmail.com?subject=Sanathana%20Gurukulam%20Support" style="font-weight:600">Support</a>
+      <a href="mailto:sgurukulamonline@gmail.com?subject=Sanathana%20Gurukulam%20Support" style="font-weight:600" data-i18n="navSupport">Support</a>
     </div>
     <div class="playstore-link" style="margin:20px 0 14px;display:flex;justify-content:center">
       <a href="https://play.google.com/store/apps/details?id=com.sgurukulam.app" target="_blank" rel="noopener" class="ps-footer-badge" style="display:inline-flex;align-items:center;gap:12px;background:#18110e;color:#F7E8C8;padding:9px 20px;border-radius:14px;border:1.5px solid rgba(217,154,39,.35);box-shadow:0 4px 14px rgba(0,0,0,.3);text-decoration:none;transition:transform .2s">
@@ -938,11 +938,11 @@ html.sg-intro-skip #sgIntroOverlay {
 </footer>
 
 <nav class="bottom" aria-label="App">
-  <a class="on" href="index.html"><span>🏠</span>Home</a>
-  <a href="courses.html"><span>📖</span>Courses</a>
-  <a href="live.html"><span>🎥</span>Live</a>
-  <a href="#community"><span>👥</span>Community</a>
-  <a href="dashboard.html"><span>👤</span>Profile</a>
+  <a class="on" href="index.html"><span>🏠</span><em style="font-style:normal" data-i18n="navHome">Home</em></a>
+  <a href="courses.html"><span>📖</span><em style="font-style:normal" data-i18n="navCourses">Courses</em></a>
+  <a href="live.html"><span>🎥</span><em style="font-style:normal" data-i18n="bnavLive">Live</em></a>
+  <a href="#community"><span>👥</span><em style="font-style:normal" data-i18n="navComm">Community</em></a>
+  <a href="dashboard.html"><span>👤</span><em style="font-style:normal" data-i18n="bnavProfile">Profile</em></a>
 </nav>
 
 <script type="module">
@@ -1374,40 +1374,112 @@ document.getElementById("chatForm")?.addEventListener("submit", async e => {
   }
 });
 
-// Language switcher
+// Language switcher (Homepage headings & UI only; course titles & videos stay as-is)
 const homeI18n = {
   te: {
+    navHome: "హోమ్",
+    navCourses: "కోర్సులు",
+    navLive: "లైవ్ తరగతులు",
+    navComm: "కమ్యూనిటీ",
+    navPrivacy: "గోప్యతా విధానం",
+    navDelete: "ఖాతా తొలగింపు",
+    navSupport: "సహాయం",
+    bnavLive: "లైవ్",
+    bnavProfile: "ప్రొఫైల్",
+    wisdomBadge: "✨ ఈ రోజు సుభాషితం",
+    calText: "క్యాలెండర్",
     heroH1: "ప్రాచీన జ్ఞానం<br>ఆధునిక అభ్యాసం<br>శాశ్వత విలువలు",
     heroSub: "భారతీయ జీవిత విధానం తరతరాలకు…",
     pathsH2: "మీ అభ్యాస మార్గాన్ని ఎంచుకోండి",
-    pathsSub: "వ్యక్తిగత అనుభవాన్ని పొందడానికి మీ వయస్సు వర్గాన్ని ఎంచుకోండి"
+    pathsSub: "వ్యక్తిగత అనుభవాన్ని పొందడానికి మీ విభాగాన్ని (పిల్లలు లేదా పెద్దలు) ఎంచుకోండి",
+    kidsTitle: "బాల గురుకులం",
+    kidsAge: "వయస్సు 3 – 15",
+    kidsTag: "సంస్కారం • సంప్రదాయం • కథలు<br>సంతోషంగా",
+    adultsTitle: "పెద్దల గురుకులం",
+    adultsAge: "వయస్సు 15+",
+    adultsTag: "ఆధ్యాత్మికం • సాధన • గీతా ధ్యానం<br>జీవన విలువలు",
+    liveTitle: "లైవ్ తరగతులు",
+    coursesTitle: "కోర్సులు",
+    viewAll: "అన్నీ చూడండి →",
+    commTitle: "కమ్యూనిటీ",
+    commSub: "కలిసి నేర్చుకోండి — గురుకులం కమ్యూనిటీలో అడగండి, పంచుకోండి మరియు చర్చించండి",
+    commChatTitle: "🕉️ గురుకులం కమ్యూనిటీ",
+    commChatSub: "సాధకులు & అభ్యాసకులు • ఆధ్యాత్మిక చర్చ",
+    chatPlaceholder: "కమ్యూనిటీకి సందేశం రాయండి…",
+    sendBtn: "పంపండి",
+    chatGateText: "📱 కమ్యూనిటీ చర్చల్లో పాల్గొనడానికి మీ మొబైల్ నంబర్‌తో లాగిన్ అవ్వండి",
+    chatGateBtn: "📱 మొబైల్ నంబర్‌తో లాగిన్",
+    brandTitle: "సనాతన గురుకులం",
+    footerTag: "ప్రాచీన జ్ఞానం • ఆధునిక అభ్యాసం • శాశ్వత విలువలు"
   },
   en: {
+    navHome: "Home",
+    navCourses: "Courses",
+    navLive: "Live Classes",
+    navComm: "Community",
+    navPrivacy: "Privacy Policy",
+    navDelete: "Account Deletion",
+    navSupport: "Support",
+    bnavLive: "Live",
+    bnavProfile: "Profile",
+    wisdomBadge: "✨ Today's Wisdom",
+    calText: "Calendar",
     heroH1: "Ancient Wisdom<br>Modern Learning<br>Timeless Values",
     heroSub: "Indian way of life for generations…",
     pathsH2: "Choose Your Learning Path",
-    pathsSub: "Select your age group to get a personalized experience"
+    pathsSub: "Select your section (Kids or Adults) to get a personalized experience",
+    kidsTitle: "Kids Gurukulam",
+    kidsAge: "Ages 3 – 15",
+    kidsTag: "Values • Tradition • Stories<br>Joyfully",
+    adultsTitle: "Adults Gurukulam",
+    adultsAge: "Ages 15+",
+    adultsTag: "Spirituality • Practice • Gita Meditation<br>Life Values",
+    liveTitle: "Live Classes",
+    coursesTitle: "Courses",
+    viewAll: "View All →",
+    commTitle: "Community",
+    commSub: "Learn together — ask, share and discuss in the Gurukulam community",
+    commChatTitle: "🕉️ Gurukulam Community",
+    commChatSub: "Active learners & seekers • Open spiritual discussion",
+    chatPlaceholder: "Write a message to the community…",
+    sendBtn: "Send",
+    chatGateText: "📱 Sign in with your mobile number to participate in community discussions",
+    chatGateBtn: "📱 Login with Mobile Number",
+    brandTitle: "Sanathana Gurukulam",
+    footerTag: "Ancient wisdom • Modern learning • Timeless values"
   }
 };
+
+function applyHomeLang(l) {
+  const dict = homeI18n[l] || homeI18n.en;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) {
+      el.innerHTML = dict[key];
+    }
+  });
+  const chatInput = document.getElementById("chatIn");
+  if (chatInput && dict.chatPlaceholder) {
+    chatInput.placeholder = dict.chatPlaceholder;
+  }
+}
+
 document.querySelectorAll(".lang button").forEach(b => {
   b.onclick = () => {
     document.querySelectorAll(".lang button").forEach(x => x.classList.remove("on"));
     b.classList.add("on");
     const l = b.dataset.l;
     localStorage.setItem("sg_lang", l);
-    if (homeI18n[l]) {
-      document.getElementById("heroH1").innerHTML = homeI18n[l].heroH1;
-      document.getElementById("heroSub").textContent = homeI18n[l].heroSub;
-      document.getElementById("pathsH2").textContent = homeI18n[l].pathsH2;
-      document.getElementById("pathsSub").textContent = homeI18n[l].pathsSub;
-    }
+    applyHomeLang(l);
   };
 });
-const savedLang = localStorage.getItem("sg_lang");
-if (savedLang) {
-  const btn = document.querySelector(`.lang button[data-l="${savedLang}"]`);
-  if (btn) btn.click();
+const savedLang = localStorage.getItem("sg_lang") || "en";
+const activeLangBtn = document.querySelector(`.lang button[data-l="${savedLang}"]`);
+if (activeLangBtn) {
+  document.querySelectorAll(".lang button").forEach(x => x.classList.remove("on"));
+  activeLangBtn.classList.add("on");
 }
+applyHomeLang(savedLang);
 
 // -------------------------------------------------------------
 // Real-Time Notifications for Homepage (Firebase RTDB: /notifications)
