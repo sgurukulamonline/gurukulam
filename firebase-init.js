@@ -667,7 +667,9 @@ export async function list(path) {
         .map(([id, d]) => ({ id, ...d }));
     }
     if (path === "courses") {
-      const dbList = Object.entries(v).map(([id, d]) => ({ id, ...d }));
+      const dbList = Object.entries(v)
+        .map(([id, d]) => ({ id, ...d }))
+        .filter(c => !(String(c.title || "").trim() === "Sanskrit - Learning" && getCourseLessonCount(c) <= 10));
       const existingIds = new Set(dbList.map(c => c.id));
       const extras = DEFAULT_COURSES.filter(c => !existingIds.has(c.id));
       return [...dbList, ...extras];
@@ -1121,7 +1123,6 @@ export async function loadCourses(el, limit, onlyPinned = false, showMoreCard = 
           <span class="lessons">${lesCount} Lessons</span>
           ${priceTag}
         </div>
-        <div class="rate"><b>★</b> ${c.rating || "4.8"}</div>
       </div></a>`;
     }).join("");
 
