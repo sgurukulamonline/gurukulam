@@ -44,6 +44,12 @@ export const RAZORPAY_KEY_ID = "rzp_test_XXXXXXXXXXXXXXXX";
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.sgurukulam.app";
 
 // -------------------------------------------------------------
+// YOUTUBE DATA API v3 CONFIGURATION (Optional / Recommended for Playlists)
+// -------------------------------------------------------------
+// Paste your Google Cloud YouTube Data API v3 Key here (or enter it in Admin Courses)
+export const YOUTUBE_API_KEY = "";
+
+// -------------------------------------------------------------
 // DEFAULT DATA SET FOR GURUKULAM
 // -------------------------------------------------------------
 // Courses start clean and empty until the admin adds them from the dashboard
@@ -1391,5 +1397,236 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     initPlayStoreBanner();
   }
 }
+
+// -------------------------------------------------------------
+// YOUTUBE PLAYLIST & VIDEO METADATA HELPERS
+// -------------------------------------------------------------
+
+/**
+ * Extracts a YouTube Playlist ID (`list=...`) from a URL or raw playlist ID.
+ */
+export function parseYouTubePlaylistId(input) {
+  const s = String(input || "").trim();
+  if (!s) return "";
+  try {
+    if (s.includes("list=")) {
+      const url = new URL(s.startsWith("http") ? s : "https://" + s);
+      const list = url.searchParams.get("list");
+      if (list) return list.trim();
+    }
+  } catch (e) {
+    const m = s.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+    if (m && m[1]) return m[1];
+  }
+  if (/^(PL|UU|LL|FL|RD|OL)[a-zA-Z0-9_-]{8,}$/.test(s)) {
+    return s;
+  }
+  return "";
+}
+
+function pickBestYtThumb(thumbs, videoId) {
+  if (thumbs) {
+    return (
+      thumbs.maxres?.url ||
+      thumbs.standard?.url ||
+      thumbs.high?.url ||
+      thumbs.medium?.url ||
+      thumbs.default?.url ||
+      (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : "")
+    );
+  }
+  return videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : "";
+}
+
+/**
+ * Fetches all videos (title, description, thumbnail, videoId) from a YouTube playlist URL.
+ * Uses YouTube Data API v3 when an API key is available (supports unlimited videos via pagination
+ * and full descriptions), and falls back to public YouTube RSS via rss2json if no key is set.
+ */
+export async function fetchYouTubePlaylist(playlistUrl, customApiKey = "") {
+  const playlistId = parseYouTubePlaylistId(playlistUrl);
+  if (!playlistId) {
+    throw new Error("Invalid YouTube Playlist URL. Make sure the link contains 'list=...' (e.g. https://www.youtube.com/playlist?list=PL...).");
+  }
+
+  const apiKey = String(customApiKey || YOUTUBE_API_KEY || "").trim();
+
+  // 1. Primary: Official YouTube Data API v3
+  if (apiKey) {
+    let playlistTitle = "";
+    let playlistDescription = "";
+    let playlistThumbnail = "";
+
+    try {
+      const metaRes = await fetch(
+        `https://www.googleapis.com/youtube/v3/playlists?part=snippet&id=${encodeURIComponent(playlistId)}&key=${encodeURIComponent(apiKey)}`
+      );
+      const metaJson = await metaRes.json();
+      if (metaJson.error) {
+        throw new Error(metaJson.error.message || "YouTube API error while reading playlist.");
+      }
+      const pSnippet = metaJson.items?.[0]?.snippet;
+      if (pSnippet) {
+        playlistTitle = pSnippet.title || "";
+        playlistDescription = pSnippet.description || "";
+        playlistThumbnail = pickBestYtThumb(pSnippet.thumbnails, "");
+      }
+    } catch (err) {
+      if (err.message && !err.message.includes("Failed to fetch")) {
+        throw err;
+      }
+    }
+
+    const items = [];
+    let pageToken = "";
+    let guard = 0;
+
+    do {
+      guard++;
+      const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&maxResults=50&playlistId=${encodeURIComponent(playlistId)}&key=${encodeURIComponent(apiKey)}${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
+      const res = await fetch(url);
+      const json = await res.json();
+
+      if (json.error) {
+        throw new Error(json.error.message || "YouTube API error while fetching playlist videos.");
+      }
+
+      const pageItems = Array.isArray(json.items) ? json.items : [];
+      for (const it of pageItems) {
+        const sn = it.snippet || {};
+        const vid = it.contentDetails?.videoId || sn.resourceId?.videoId || "";
+        const title = (sn.title || "").trim();
+        if (!vid || title === "Private video" || title === "Deleted video") continue;
+
+        const thumb = pickBestYtThumb(sn.thumbnails, vid);
+        if (!playlistThumbnail && thumb) playlistThumbnail = thumb;
+
+        items.push({
+          videoId: vid,
+          title: title || `Video ${items.length + 1}`,
+          description: (sn.description || "").trim(),
+          thumbnail: thumb,
+          url: `https://www.youtube.com/watch?v=${vid}`,
+          embedUrl: `https://www.youtube-nocookie.com/embed/${vid}?rel=0&modestbranding=1&playsinline=1`,
+          publishedAt: sn.publishedAt || ""
+        });
+      }
+
+      pageToken = json.nextPageToken || "";
+    } while (pageToken && guard < 20);
+
+    if (!items.length) {
+      throw new Error("No public videos were found in this playlist. Please ensure the playlist is Public or Unlisted (not Private).");
+    }
+
+    return {
+      source: "youtube_api",
+      playlistId,
+      playlistTitle,
+      playlistDescription,
+      playlistThumbnail: playlistThumbnail || items[0]?.thumbnail || "",
+      items
+    };
+  }
+
+  // 2. Fallback: Public YouTube Playlist RSS Feed via rss2json (no API key needed, up to 15 latest videos)
+  const rssUrl = `https://www.youtube.com/feeds/videos.xml?playlist_id=${encodeURIComponent(playlistId)}`;
+  const proxyUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+
+  let rssData;
+  try {
+    const res = await fetch(proxyUrl);
+    rssData = await res.json();
+  } catch (e) {
+    throw new Error("Could not fetch playlist without a YouTube API Key. Please paste your free YouTube Data API v3 Key in the importer box.");
+  }
+
+  if (!rssData || rssData.status !== "ok" || !Array.isArray(rssData.items) || !rssData.items.length) {
+    throw new Error("Could not load playlist automatically. Please paste a free YouTube Data API v3 Key to import all videos, headings, and full descriptions.");
+  }
+
+  const items = rssData.items.map((it, idx) => {
+    const yt = parseYouTube(it.link || "");
+    const vid = yt?.videoId || "";
+    const thumb = it.thumbnail || (vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : "");
+    const cleanDesc = String(it.description || it.content || "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    return {
+      videoId: vid,
+      title: (it.title || `Video ${idx + 1}`).trim(),
+      description: cleanDesc,
+      thumbnail: thumb,
+      url: it.link || (vid ? `https://www.youtube.com/watch?v=${vid}` : ""),
+      embedUrl: vid ? `https://www.youtube-nocookie.com/embed/${vid}?rel=0&modestbranding=1&playsinline=1` : (it.link || ""),
+      publishedAt: it.pubDate || ""
+    };
+  }).filter(it => it.videoId || it.url);
+
+  if (!items.length) {
+    throw new Error("No videos found in this playlist.");
+  }
+
+  return {
+    source: "rss_fallback",
+    playlistId,
+    playlistTitle: rssData.feed?.title || "",
+    playlistDescription: rssData.feed?.description || "",
+    playlistThumbnail: rssData.feed?.image || items[0]?.thumbnail || "",
+    items
+  };
+}
+
+/**
+ * Fetches title, description (with API key), and thumbnail for a single YouTube video URL.
+ */
+export async function fetchYouTubeVideoDetails(videoUrl, customApiKey = "") {
+  const yt = parseYouTube(videoUrl);
+  if (!yt || !yt.videoId) return null;
+
+  const apiKey = String(customApiKey || YOUTUBE_API_KEY || "").trim();
+  if (apiKey) {
+    try {
+      const res = await fetch(
+        `https://www.googleapis.com/youtube/v3/videos?part=snippet&id=${encodeURIComponent(yt.videoId)}&key=${encodeURIComponent(apiKey)}`
+      );
+      const json = await res.json();
+      const sn = json.items?.[0]?.snippet;
+      if (sn) {
+        return {
+          videoId: yt.videoId,
+          title: sn.title || "",
+          description: sn.description || "",
+          thumbnail: pickBestYtThumb(sn.thumbnails, yt.videoId)
+        };
+      }
+    } catch (e) {}
+  }
+
+  // Fallback to official YouTube oEmbed (CORS-friendly, no API key needed)
+  try {
+    const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent("https://www.youtube.com/watch?v=" + yt.videoId)}&format=json`;
+    const res = await fetch(oembedUrl);
+    if (res.ok) {
+      const data = await res.json();
+      return {
+        videoId: yt.videoId,
+        title: data.title || "",
+        description: "",
+        thumbnail: data.thumbnail_url || yt.thumbnailUrl
+      };
+    }
+  } catch (e) {}
+
+  return {
+    videoId: yt.videoId,
+    title: "",
+    description: "",
+    thumbnail: yt.thumbnailUrl
+  };
+}
+
 
 

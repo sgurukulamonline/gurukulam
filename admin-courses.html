@@ -211,9 +211,38 @@ input,select,textarea{font:inherit;padding:10px 14px;border:1px solid var(--line
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
           <div>
             <b style="font-size:1.15rem;color:var(--maroon)">📚 Course Lessons Curriculum (<span id="cLessonCount">0 Lessons</span>)</b>
-            <p class="muted">Add lessons for this course. In each lesson, you can keep video, photo, and matter blocks in any sequence.</p>
+            <p class="muted">Add lessons manually or import an entire YouTube Playlist with thumbnails, headings &amp; descriptions.</p>
           </div>
           <button type="button" class="btn sm gold" id="btnAddLesson">➕ Add New Lesson</button>
+        </div>
+
+        <!-- YouTube Playlist Importer Box -->
+        <div style="background:linear-gradient(135deg,#fff8ea,#fef3c7);border:1.5px solid var(--sand);border-radius:14px;padding:14px 16px;margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <b style="font-size:.96rem;color:var(--maroon)">📥 Import Entire YouTube Playlist</b>
+            <button type="button" id="btnToggleYtKey" class="btn ghost sm" style="font-size:.74rem;padding:3px 10px">🔑 YouTube API Key (Optional)</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="text" id="ytPlaylistUrl" placeholder="Paste YouTube Playlist URL (e.g. https://www.youtube.com/playlist?list=PL...)" style="flex:1;min-width:240px">
+            <button type="button" class="btn sm" id="btnImportPlaylist" style="white-space:nowrap">📥 Fetch &amp; Import Videos</button>
+          </div>
+          <div id="ytApiKeyBox" style="display:none;margin-top:10px;padding:10px 12px;background:#fff;border-radius:10px;border:1px solid var(--line)">
+            <label style="font-size:.75rem;font-weight:600;color:var(--maroon);display:block;margin-bottom:4px">YouTube Data API v3 Key (Needed for playlists with 15+ videos &amp; full descriptions)</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input type="password" id="ytApiKeyInput" placeholder="AIzaSy..." style="flex:1;min-width:200px;font-size:.82rem;padding:7px 10px">
+              <button type="button" class="btn sm gold" id="btnSaveYtKey">Save Key</button>
+            </div>
+            <small class="muted" style="font-size:.7rem;display:block;margin-top:4px">Saved securely in your admin settings. Without a key, up to 15 latest videos are imported via public feed.</small>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.8rem;color:var(--brown)">
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;width:auto">
+              <input type="checkbox" id="ytIncludeDesc" checked style="width:auto"> Include video descriptions as Lesson Matter
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;width:auto">
+              <input type="checkbox" id="ytAutoFillCourse" checked style="width:auto"> Auto-fill empty Course Title, Description &amp; Thumbnail
+            </label>
+          </div>
+          <div id="ytImportStatus" style="display:none;margin-top:10px;padding:8px 12px;border-radius:8px;font-size:.82rem"></div>
         </div>
 
         <div id="cLessonsContainer" style="display:grid;gap:14px"></div>
@@ -233,7 +262,7 @@ input,select,textarea{font:inherit;padding:10px 14px;border:1px solid var(--line
 </div>
 
 <script type="module">
-import { db, requireAdmin, adminLogout, esc, ref, get, set, push, update, remove, list, parseYouTube, parseVideoSource, DEFAULT_COURSES, checkDatabaseStatus } from "./firebase-init.js";
+import { db, requireAdmin, adminLogout, esc, ref, get, set, push, update, remove, list, parseYouTube, parseVideoSource, DEFAULT_COURSES, checkDatabaseStatus, YOUTUBE_API_KEY, fetchYouTubePlaylist, fetchYouTubeVideoDetails } from "./firebase-init.js";
 
 const $ = id => document.getElementById(id);
 const when = t => new Date(t).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
@@ -241,11 +270,155 @@ $("out").onclick = adminLogout;
 
 let currentLessons = [];
 window._adminCourses = [];
+let savedYtKey = YOUTUBE_API_KEY || localStorage.getItem("sg_yt_api_key") || "";
 
-requireAdmin((u, p) => {
+requireAdmin(async (u, p) => {
   $("wrap").hidden = false;
+  try {
+    const kSnap = await get(ref(db, "settings/youtubeApiKey"));
+    if (kSnap.exists() && kSnap.val()) {
+      savedYtKey = String(kSnap.val()).trim();
+      localStorage.setItem("sg_yt_api_key", savedYtKey);
+    }
+  } catch (e) {}
+  if ($("ytApiKeyInput") && savedYtKey) {
+    $("ytApiKeyInput").value = savedYtKey;
+  }
   renderLessonsBuilder();
   load();
+});
+
+// YouTube API Key Toggle & Save
+$("btnToggleYtKey")?.addEventListener("click", () => {
+  const box = $("ytApiKeyBox");
+  if (box) box.style.display = box.style.display === "none" ? "block" : "none";
+});
+
+$("btnSaveYtKey")?.addEventListener("click", async () => {
+  const val = ($("ytApiKeyInput")?.value || "").trim();
+  savedYtKey = val;
+  if (val) localStorage.setItem("sg_yt_api_key", val);
+  else localStorage.removeItem("sg_yt_api_key");
+  try {
+    await set(ref(db, "settings/youtubeApiKey"), val || null);
+  } catch (e) {}
+  const st = $("ytImportStatus");
+  if (st) {
+    st.style.display = "block";
+    st.style.background = "#dcfce7";
+    st.style.color = "#166534";
+    st.textContent = val ? "✅ YouTube Data API v3 Key saved!" : "Key cleared.";
+  }
+});
+
+// Import YouTube Playlist Handler
+$("btnImportPlaylist")?.addEventListener("click", async () => {
+  const url = ($("ytPlaylistUrl")?.value || "").trim();
+  const statusEl = $("ytImportStatus");
+  const btn = $("btnImportPlaylist");
+
+  if (!url) {
+    alert("Please paste a YouTube Playlist URL first.");
+    $("ytPlaylistUrl")?.focus();
+    return;
+  }
+
+  const keyToUse = ($("ytApiKeyInput")?.value || "").trim() || savedYtKey;
+  const includeDesc = $("ytIncludeDesc")?.checked ?? true;
+  const autoFillCourse = $("ytAutoFillCourse")?.checked ?? true;
+
+  btn.disabled = true;
+  btn.textContent = "⏳ Fetching Playlist...";
+  if (statusEl) {
+    statusEl.style.display = "block";
+    statusEl.style.background = "#fef9c3";
+    statusEl.style.color = "#854d0e";
+    statusEl.textContent = "⏳ Connecting to YouTube and extracting videos, thumbnails, headings, and descriptions...";
+  }
+
+  try {
+    const result = await fetchYouTubePlaylist(url, keyToUse);
+    const items = result.items || [];
+
+    if (currentLessons.length > 0) {
+      const replace = confirm(`This course already has ${currentLessons.length} lesson(s).\n\nClick OK to REPLACE them with the ${items.length} playlist videos.\nClick Cancel to APPEND them after existing lessons.`);
+      if (replace) currentLessons = [];
+    }
+
+    if (autoFillCourse) {
+      if (!$("cTitle").value.trim() && result.playlistTitle) {
+        $("cTitle").value = result.playlistTitle;
+      }
+      if (!$("cDesc").value.trim()) {
+        $("cDesc").value = result.playlistDescription || (items[0]?.description ? items[0].description.slice(0, 220) : "");
+      }
+      if (!$("cImage").value.trim() && result.playlistThumbnail) {
+        $("cImage").value = result.playlistThumbnail;
+      }
+    }
+
+    const startNum = currentLessons.length;
+    items.forEach((item, idx) => {
+      const blocks = [
+        {
+          id: "blk_v_" + Date.now() + "_" + idx,
+          type: "video",
+          title: item.title,
+          url: item.embedUrl || item.url,
+          thumbnail: item.thumbnail || "",
+          videoId: item.videoId || "",
+          provider: "youtube"
+        }
+      ];
+
+      if (includeDesc && item.description) {
+        blocks.push({
+          id: "blk_m_" + Date.now() + "_" + idx,
+          type: "matter",
+          title: "Lesson Notes & Description",
+          text: item.description
+        });
+      }
+
+      const shortSummary = item.description
+        ? item.description.replace(/\s+/g, " ").slice(0, 110) + (item.description.length > 110 ? "…" : "")
+        : "";
+
+      currentLessons.push({
+        id: "les_" + Date.now() + "_" + (startNum + idx + 1) + "_" + Math.random().toString(36).substr(2, 4),
+        title: item.title || `Lesson ${startNum + idx + 1}`,
+        summary: shortSummary,
+        duration: "Video Lesson",
+        thumbnail: item.thumbnail || "",
+        blocks
+      });
+    });
+
+    renderLessonsBuilder();
+
+    if (statusEl) {
+      statusEl.style.display = "block";
+      statusEl.style.background = "#dcfce7";
+      statusEl.style.color = "#166534";
+      const extraNote = result.source === "rss_fallback"
+        ? " (Imported via public feed — up to 15 latest videos. Add a free YouTube API Key above for playlists with 15+ videos & full descriptions.)"
+        : "";
+      statusEl.innerHTML = `✅ Successfully imported <b>${items.length} videos</b> with thumbnails, headings &amp; descriptions! Review below and click <b>Save Course &amp; Lessons</b>.${extraNote}`;
+    }
+  } catch (err) {
+    if (statusEl) {
+      statusEl.style.display = "block";
+      statusEl.style.background = "#fee2e2";
+      statusEl.style.color = "#991b1b";
+      statusEl.textContent = "⚠️ " + (err.message || "Could not import playlist.");
+    }
+    if (!keyToUse && $("ytApiKeyBox")) {
+      $("ytApiKeyBox").style.display = "block";
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "📥 Fetch & Import Videos";
+  }
 });
 
 // Setup Select All / Clear All age group checklist
@@ -342,6 +515,9 @@ window.updateLessonBlockVideo = (lesIdx, blkIdx, val) => {
       blk.thumbnail = vSrc.thumbnailUrl || "";
       blk.videoId = vSrc.videoId || "";
       blk.provider = vSrc.provider;
+      if (!currentLessons[lesIdx].thumbnail && vSrc.thumbnailUrl) {
+        currentLessons[lesIdx].thumbnail = vSrc.thumbnailUrl;
+      }
     } else {
       blk.url = raw;
       blk.thumbnail = "";
@@ -349,6 +525,43 @@ window.updateLessonBlockVideo = (lesIdx, blkIdx, val) => {
       blk.provider = "";
     }
     renderLessonsBuilder();
+  }
+};
+
+window.autoFillVideoMeta = async (lesIdx, blkIdx) => {
+  const les = currentLessons[lesIdx];
+  const blk = les?.blocks?.[blkIdx];
+  if (!blk || !blk.url) return;
+  const keyToUse = ($("ytApiKeyInput")?.value || "").trim() || savedYtKey;
+  const meta = await fetchYouTubeVideoDetails(blk.url, keyToUse);
+  if (meta) {
+    if (meta.title) {
+      blk.title = meta.title;
+      if (!les.title || /^Lesson \d+:\s*$/.test(les.title.trim())) {
+        les.title = meta.title;
+      }
+    }
+    if (meta.thumbnail) {
+      blk.thumbnail = meta.thumbnail;
+      if (!les.thumbnail) les.thumbnail = meta.thumbnail;
+    }
+    if (meta.description) {
+      if (!les.summary) {
+        les.summary = meta.description.replace(/\s+/g, " ").slice(0, 110) + (meta.description.length > 110 ? "…" : "");
+      }
+      const hasMatter = (les.blocks || []).some(b => b.type === "matter");
+      if (!hasMatter) {
+        les.blocks.push({
+          id: "blk_m_" + Date.now(),
+          type: "matter",
+          title: "Lesson Notes & Description",
+          text: meta.description
+        });
+      }
+    }
+    renderLessonsBuilder();
+  } else {
+    alert("Could not auto-fetch details for this URL. Make sure it's a valid public YouTube video link.");
   }
 };
 
@@ -397,9 +610,12 @@ function renderLessonsBuilder() {
         } else if (vSrc?.provider === "youtube") {
           typeBadge = `<span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:6px;font-size:.72rem;font-weight:700">🎥 YouTube Video Block #${blkIdx + 1}</span>`;
           previewInfo = `
-            <div style="display:flex;gap:10px;align-items:center;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid var(--line)">
-              ${vSrc.thumbnailUrl ? `<img src="${vSrc.thumbnailUrl}" style="width:64px;height:40px;object-fit:cover;border-radius:6px" alt="Thumb">` : ''}
-              <span style="font-size:.75rem;color:var(--muted)">YouTube ID: <b>${vSrc.videoId}</b> · Plays in website with native YouTube player controls</span>
+            <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid var(--line)">
+              <div style="display:flex;gap:10px;align-items:center">
+                ${vSrc.thumbnailUrl ? `<img src="${vSrc.thumbnailUrl}" style="width:64px;height:40px;object-fit:cover;border-radius:6px" alt="Thumb">` : ''}
+                <span style="font-size:.75rem;color:var(--muted)">YouTube ID: <b>${vSrc.videoId}</b> · Plays in website with native YouTube player controls</span>
+              </div>
+              <button type="button" class="btn ghost sm" style="font-size:.72rem;padding:3px 9px" onclick="window.autoFillVideoMeta(${lesIdx}, ${blkIdx})">✨ Auto-Fill Title</button>
             </div>
           `;
         } else if (vSrc?.provider === "direct") {
@@ -473,6 +689,7 @@ function renderLessonsBuilder() {
       <div class="lesson-card">
         <div class="lesson-card-header">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            ${les.thumbnail ? `<img src="${esc(les.thumbnail)}" alt="Lesson thumbnail" style="width:52px;height:32px;object-fit:cover;border-radius:6px;border:1px solid var(--line)">` : ''}
             <span class="lesson-badge">Lesson #${lesIdx + 1}</span>
             <div style="display:flex;gap:4px">
               <button type="button" class="btn ghost sm" style="padding:3px 8px" onclick="window.moveLesson(${lesIdx}, -1)" ${isFirstLes ? 'disabled style="opacity:.4"' : ''} title="Move Lesson Up">⬆️</button>
@@ -483,14 +700,18 @@ function renderLessonsBuilder() {
           <button type="button" class="btn sm" style="background:#fee2e2;color:#991b1b;padding:4px 10px" onclick="window.removeLesson(${lesIdx})">🗑️ Delete Lesson</button>
         </div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:12px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px">
           <div>
             <label style="font-size:.76rem;font-weight:600;color:var(--muted)">Lesson Title</label>
             <input type="text" placeholder="e.g. Lesson ${lesIdx + 1}: Introduction to Gita" value="${esc(les.title || '')}" onchange="window.updateLessonField(${lesIdx}, 'title', this.value)">
           </div>
           <div>
-            <label style="font-size:.76rem;font-weight:600;color:var(--muted)">Duration / Subtitle (optional)</label>
-            <input type="text" placeholder="e.g. 15 mins • Shloka chanting" value="${esc(les.duration || les.summary || '')}" onchange="window.updateLessonField(${lesIdx}, 'duration', this.value)">
+            <label style="font-size:.76rem;font-weight:600;color:var(--muted)">Short Description / Summary</label>
+            <input type="text" placeholder="Brief summary shown in syllabus" value="${esc(les.summary || '')}" onchange="window.updateLessonField(${lesIdx}, 'summary', this.value)">
+          </div>
+          <div>
+            <label style="font-size:.76rem;font-weight:600;color:var(--muted)">Duration (optional)</label>
+            <input type="text" placeholder="e.g. 15 mins" value="${esc(les.duration || '')}" onchange="window.updateLessonField(${lesIdx}, 'duration', this.value)">
           </div>
         </div>
 

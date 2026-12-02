@@ -482,13 +482,24 @@ function getLessonTitle(courseId, num) {
 function getCourseLessons(c) {
   if (!c) return [];
   if (Array.isArray(c.lessons) && c.lessons.length) {
-    return c.lessons.map((les, idx) => ({
-      id: les.id || ("les_" + (idx + 1)),
-      title: les.title || `Lesson ${idx + 1}`,
-      duration: les.duration || "15 mins",
-      summary: les.summary || "",
-      blocks: Array.isArray(les.blocks) ? les.blocks : []
-    }));
+    return c.lessons.map((les, idx) => {
+      const blocks = Array.isArray(les.blocks) ? les.blocks : [];
+      let thumb = les.thumbnail || "";
+      if (!thumb) {
+        const firstVid = blocks.find(b => b.type === "video" && b.url);
+        if (firstVid) {
+          thumb = firstVid.thumbnail || (parseVideoSource(firstVid.url)?.thumbnailUrl) || "";
+        }
+      }
+      return {
+        id: les.id || ("les_" + (idx + 1)),
+        title: les.title || `Lesson ${idx + 1}`,
+        duration: les.duration || "15 mins",
+        summary: les.summary || "",
+        thumbnail: thumb,
+        blocks
+      };
+    });
   }
 
   // Fallback: migrate legacy flat sections into Lesson 1
@@ -768,6 +779,7 @@ function render() {
           <span style="font-size:1.1rem;margin-top:4px" title="Enroll to unlock">🔒</span>
         `)}
         <div class="lesson-num-badge">${isCompleted ? '✓' : (idx + 1)}</div>
+        ${les.thumbnail ? `<img src="${esc(les.thumbnail)}" alt="" style="width:58px;height:36px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex-shrink:0" loading="lazy" onerror="this.style.display='none'">` : ''}
         <div style="flex:1;min-width:0">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
             <b class="lesson-title-text" style="font-size:.92rem;color:var(--brown)">${esc(les.title)}</b>
