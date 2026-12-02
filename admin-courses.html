@@ -246,13 +246,13 @@ input,select,textarea{font:inherit;padding:10px 14px;border:1px solid var(--line
             <button type="button" id="btnToggleYtKey" class="btn ghost sm" style="font-size:.74rem;padding:3px 10px">🔑 YouTube API Key (Optional)</button>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <input type="text" id="ytPlaylistUrl" placeholder="Paste YouTube Playlist URL (e.g. https://www.youtube.com/playlist?list=PL...)" style="flex:1;min-width:240px">
+            <input type="text" id="ytPlaylistUrl" name="yt_playlist_url_field" autocomplete="off" placeholder="Paste YouTube Playlist URL (e.g. https://www.youtube.com/playlist?list=PL...)" style="flex:1;min-width:240px">
             <button type="button" class="btn sm" id="btnImportPlaylist" style="white-space:nowrap">📥 Fetch &amp; Make Lessons</button>
           </div>
           <div id="ytApiKeyBox" style="display:none;margin-top:10px;padding:10px 12px;background:#fff;border-radius:10px;border:1px solid var(--line)">
             <label style="font-size:.75rem;font-weight:600;color:var(--maroon);display:block;margin-bottom:4px">YouTube Data API v3 Key (Needed for playlists with 15+ videos &amp; full descriptions)</label>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <input type="password" id="ytApiKeyInput" placeholder="AIzaSy..." style="flex:1;min-width:200px;font-size:.82rem;padding:7px 10px">
+              <input type="text" id="ytApiKeyInput" name="yt_api_key_field" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" placeholder="AIzaSy... (optional)" style="flex:1;min-width:200px;font-size:.82rem;padding:7px 10px">
               <button type="button" class="btn sm gold" id="btnSaveYtKey">Save Key</button>
             </div>
             <small class="muted" style="font-size:.7rem;display:block;margin-top:4px">Saved securely in your admin settings. Without a key, up to 15 latest videos are imported via public feed.</small>

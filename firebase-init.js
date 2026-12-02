@@ -1408,15 +1408,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
 export function parseYouTubePlaylistId(input) {
   const s = String(input || "").trim();
   if (!s) return "";
-  try {
-    if (s.includes("list=")) {
-      const url = new URL(s.startsWith("http") ? s : "https://" + s);
-      const list = url.searchParams.get("list");
-      if (list) return list.trim();
-    }
-  } catch (e) {
-    const m = s.match(/[?&]list=([a-zA-Z0-9_-]+)/);
-    if (m && m[1]) return m[1];
+  const listMatch = s.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+  if (listMatch && listMatch[1]) {
+    return listMatch[1].trim();
   }
   if (/^(PL|UU|LL|FL|RD|OL)[a-zA-Z0-9_-]{8,}$/.test(s)) {
     return s;
@@ -1449,7 +1443,8 @@ export async function fetchYouTubePlaylist(playlistUrl, customApiKey = "") {
     throw new Error("Invalid YouTube Playlist URL. Make sure the link contains 'list=...' (e.g. https://www.youtube.com/playlist?list=PL...).");
   }
 
-  const apiKey = String(customApiKey || YOUTUBE_API_KEY || "").trim();
+  const rawKey = String(customApiKey || YOUTUBE_API_KEY || "").trim();
+  const apiKey = /^AIza[0-9A-Za-z_-]{20,}$/.test(rawKey) ? rawKey : "";
 
   // 1. Primary: Official YouTube Data API v3
   if (apiKey) {
@@ -1586,7 +1581,8 @@ export async function fetchYouTubeVideoDetails(videoUrl, customApiKey = "") {
   const yt = parseYouTube(videoUrl);
   if (!yt || !yt.videoId) return null;
 
-  const apiKey = String(customApiKey || YOUTUBE_API_KEY || "").trim();
+  const rawKey = String(customApiKey || YOUTUBE_API_KEY || "").trim();
+  const apiKey = /^AIza[0-9A-Za-z_-]{20,}$/.test(rawKey) ? rawKey : "";
   if (apiKey) {
     try {
       const res = await fetch(
