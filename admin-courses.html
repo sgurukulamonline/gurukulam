@@ -285,7 +285,7 @@ input,select,textarea{font:inherit;padding:10px 14px;border:1px solid var(--line
 </div>
 
 <script type="module">
-import { db, requireAdmin, adminLogout, esc, ref, get, set, push, update, remove, list, parseYouTube, parseVideoSource, DEFAULT_COURSES, checkDatabaseStatus, YOUTUBE_API_KEY, fetchYouTubePlaylist, fetchYouTubeVideoDetails } from "./firebase-init.js";
+import { auth, db, requireAdmin, adminLogout, esc, ref, get, set, push, update, remove, list, parseYouTube, parseVideoSource, DEFAULT_COURSES, checkDatabaseStatus, YOUTUBE_API_KEY, fetchYouTubePlaylist, fetchYouTubeVideoDetails } from "./firebase-init.js";
 
 const $ = id => document.getElementById(id);
 const when = t => new Date(t).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
@@ -790,11 +790,17 @@ async function load() {
     const notice = $("dbSyncNotice");
     if (notice) {
       notice.style.display = "block";
-      if (status.ok) {
+      const fbUser = auth?.currentUser;
+      if (!fbUser) {
+        notice.style.background = "#fef2f2";
+        notice.style.border = "1.5px solid #fca5a5";
+        notice.style.color = "#991b1b";
+        notice.innerHTML = `⚠️ <b>Not Signed in to Firebase Authentication:</b> You are in a local/offline admin session, so Firebase Realtime Database will reject saves (<code>PERMISSION_DENIED</code>).<br>Please click <b>Logout</b> and sign in at <b>admin-login.html</b> using your Firebase Authentication email &amp; password (or Google sign-in).`;
+      } else if (status.ok) {
         notice.style.background = "#dcfce7";
         notice.style.border = "1.5px solid #86efac";
         notice.style.color = "#166534";
-        notice.innerHTML = `🟢 <b>Cloud Database Connected (Firebase Realtime Database):</b> Live sync is active. Any courses added or edited here will instantly update on the main website across all devices.`;
+        notice.innerHTML = `🟢 <b>Cloud Database Connected (Firebase Realtime Database):</b> Signed in as <code>${esc(fbUser.email || fbUser.uid)}</code>. Live sync is active.`;
       } else {
         notice.style.background = "#fef2f2";
         notice.style.border = "1.5px solid #fca5a5";
@@ -956,9 +962,8 @@ $("cForm").onsubmit = async e => {
     await load();
   } catch (err) {
     console.error("Save course error:", err);
-    alert("⚠️ Firebase Realtime Database rejected the save: " + (err.message || err.code || err) + "\n\nPlease ensure you have updated the security rules under Realtime Database in your Firebase Console.");
-    resetCourseForm();
-    await load();
+    const fbEmail = auth?.currentUser?.email || "Not signed in to Firebase Auth (local fallback)";
+    alert("⚠️ Firebase Realtime Database rejected the save: " + (err.message || err.code || err) + "\n\nSigned-in Firebase account: " + fbEmail + "\n\n1) Make sure you signed in with a real Firebase Auth admin account (sgurukulamonline@gmail.com, reshwanthreddy.gangula@gmail.com, admin@gurukulam.org, or admin@sgurukulam.com).\n2) Make sure you published the Realtime Database Rules in Firebase Console.");
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = prevBtnText;
