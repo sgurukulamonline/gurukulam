@@ -101,6 +101,46 @@ nav.top a:hover{color:var(--gold)}
   display:flex;align-items:center;overflow:hidden;color:#fff;
   background:#3a1708 url("images/hero%20section.png") center bottom / cover no-repeat;
 }
+/* Top Today's Wisdom Ticker Bar */
+.wisdom-top-bar{
+  display:none;align-items:center;gap:12px;
+  background:linear-gradient(90deg,#4A1F0E,#6b2a12,#4A1F0E);
+  color:#F7E8C8;padding:8px clamp(14px,3.5vw,48px);
+  border-bottom:1.5px solid rgba(217,154,39,.45);
+  font-size:.86rem;line-height:1.35;overflow:hidden;
+}
+.wisdom-top-bar.active{display:flex}
+.wisdom-top-badge{
+  background:linear-gradient(180deg,#f59e0b,var(--gold));color:#3b1708;
+  font-weight:700;font-size:.74rem;padding:3px 11px;border-radius:20px;
+  white-space:nowrap;flex-shrink:0;letter-spacing:.02em;box-shadow:0 2px 6px rgba(0,0,0,.25)
+}
+.wisdom-top-track{
+  flex:1;min-width:0;overflow:hidden;white-space:nowrap;position:relative
+}
+.wisdom-top-text{
+  display:inline-block;white-space:nowrap;font-weight:500;color:#FFF8EA
+}
+.wisdom-top-text.is-scrolling{
+  padding-left:100%;
+  animation:wisdomMarquee 24s linear infinite;
+}
+.wisdom-top-bar:hover .wisdom-top-text.is-scrolling{animation-play-state:paused}
+@keyframes wisdomMarquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-100%)}
+}
+
+/* Hero Calendar Box */
+.hero-calendar-box{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;border-radius:12px;
+  background:rgba(46,18,8,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1.5px solid rgba(217,154,39,.6);color:#F7E8C8;
+  font-weight:600;font-size:.9rem;margin-bottom:18px;
+  box-shadow:0 4px 14px rgba(0,0,0,.32);transition:transform .2s,border-color .2s,background .2s;
+}
+.hero-calendar-box:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(74,31,14,.9)}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,10,3,.88) 0%,rgba(40,15,5,.55) 42%,rgba(0,0,0,.04) 75%)}
 .hero .in{position:relative;z-index:2;width:100%;max-width:none;margin:0;padding:56px clamp(18px,4vw,56px)}
 .hero h1{font-size:clamp(2.3rem,6vw,3.8rem);font-weight:600;max-width:520px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
@@ -757,9 +797,21 @@ html.sg-intro-skip #sgIntroOverlay {
   </div>
 </header>
 
+<div class="wisdom-top-bar" id="topWisdomBar" aria-live="polite">
+  <span class="wisdom-top-badge">✨ Today's Wisdom</span>
+  <div class="wisdom-top-track" id="topWisdomTrack">
+    <span class="wisdom-top-text" id="topWisdomText"></span>
+  </div>
+</div>
+
 <main id="home">
   <div class="hero">
     <div class="wrap in">
+      <a href="https://calendar.sannivesham.com" target="_blank" rel="noopener" class="hero-calendar-box">
+        <span>📅</span>
+        <span>Calendar</span>
+        <span style="opacity:.8">→</span>
+      </a>
       <h1 id="heroH1">Ancient Wisdom<br>Modern Learning<br>Timeless Values</h1>
       <p class="te" id="heroSub">భారతీయ జీవిత విధానం తరతరాలకు…</p>
       <div class="rule"></div>
@@ -904,6 +956,49 @@ let currentLiveClasses = [];
 let currentWisdom = null;
 let isPlayingSpeech = false;
 
+function updateTopWisdomScrollState() {
+  const track = document.getElementById("topWisdomTrack");
+  const textEl = document.getElementById("topWisdomText");
+  if (!track || !textEl) return;
+  textEl.classList.remove("is-scrolling");
+  // Check if text overflows the single-line container
+  requestAnimationFrame(() => {
+    if (textEl.scrollWidth > track.clientWidth + 4) {
+      textEl.classList.add("is-scrolling");
+    }
+  });
+}
+
+function renderTopWisdom() {
+  const bar = document.getElementById("topWisdomBar");
+  const textEl = document.getElementById("topWisdomText");
+  if (!bar || !textEl) return;
+
+  const hasWisdom = Boolean(currentWisdom && (currentWisdom.shloka || currentWisdom.sanskrit) && currentWisdom.active !== false);
+  if (!hasWisdom) {
+    bar.classList.remove("active");
+    textEl.textContent = "";
+    return;
+  }
+
+  const shlokaText = (currentWisdom.shloka || currentWisdom.sanskrit || "").replace(/\s+/g, " ").trim();
+  const meaningTe = (currentWisdom.meaningTe || currentWisdom.meaning || "").replace(/\s+/g, " ").trim();
+  const meaningEn = (currentWisdom.meaningEn || "").replace(/\s+/g, " ").trim();
+  const sourceText = (currentWisdom.source || "").replace(/\s+/g, " ").trim();
+
+  const parts = [shlokaText];
+  if (meaningTe) parts.push(meaningTe);
+  if (meaningEn && meaningEn !== meaningTe) parts.push(meaningEn);
+  let line = parts.join("  •  ");
+  if (sourceText) line += `  — ${sourceText}`;
+
+  textEl.textContent = line;
+  bar.classList.add("active");
+  updateTopWisdomScrollState();
+}
+
+window.addEventListener("resize", updateTopWisdomScrollState);
+
 function renderLiveAndWisdom() {
   const liveSec = document.getElementById("live");
   const liveGrid = document.getElementById("liveGrid");
@@ -911,35 +1006,26 @@ function renderLiveAndWisdom() {
   const liveViewAll = document.getElementById("liveViewAll");
   if (!liveSec || !liveGrid) return;
 
+  // Update Top Today's Wisdom Bar (single-line, fixed if short, scrolling if long)
+  renderTopWisdom();
+
   const now = Date.now();
   const upcoming = (currentLiveClasses || [])
     .filter(c => (c.startsAt || 0) + 2 * 3600 * 1000 > now)
     .sort((a, b) => (a.startsAt || 0) - (b.startsAt || 0));
 
   const hasLive = upcoming.length > 0;
-  const hasWisdom = Boolean(currentWisdom && (currentWisdom.shloka || currentWisdom.sanskrit) && currentWisdom.active !== false);
 
-  if (!hasLive && !hasWisdom) {
+  if (!hasLive) {
     liveSec.style.display = "none";
     liveGrid.innerHTML = "";
     return;
   }
 
   liveSec.style.display = "block";
-
-  if (hasLive && hasWisdom) {
-    liveGrid.className = "live-grid";
-    if (liveSecTitle) liveSecTitle.textContent = "Live Classes & Today's Wisdom";
-    if (liveViewAll) { liveViewAll.style.display = "inline-flex"; liveViewAll.textContent = "View All Classes →"; }
-  } else if (hasLive) {
-    liveGrid.className = "live-grid only-live";
-    if (liveSecTitle) liveSecTitle.textContent = "Live Classes";
-    if (liveViewAll) { liveViewAll.style.display = "inline-flex"; liveViewAll.textContent = "View All →"; }
-  } else {
-    liveGrid.className = "live-grid only-wisdom";
-    if (liveSecTitle) liveSecTitle.textContent = "Today's Wisdom · ఈ రోజు సుభాషితం";
-    if (liveViewAll) liveViewAll.style.display = "none";
-  }
+  liveGrid.className = "live-grid only-live";
+  if (liveSecTitle) liveSecTitle.textContent = "Live Classes";
+  if (liveViewAll) { liveViewAll.style.display = "inline-flex"; liveViewAll.textContent = "View All →"; }
 
   let gridHtml = "";
 
@@ -985,33 +1071,7 @@ function renderLiveAndWisdom() {
     `;
   }
 
-  if (hasWisdom) {
-    const todayStr = currentWisdom.dateTitle || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    const shlokaText = currentWisdom.shloka || currentWisdom.sanskrit || "";
-    const meaningTe = currentWisdom.meaningTe || currentWisdom.meaning || "";
-    const meaningEn = currentWisdom.meaningEn || "";
-    const sourceText = currentWisdom.source || "";
-
-    gridHtml += `
-      <div class="wisdom">
-        <h3>
-          <span>🎁 Today's Wisdom</span>
-          <span class="date">${esc(todayStr)}</span>
-        </h3>
-        ${sourceText ? `<div style="font-size:0.85rem;color:var(--maroon);font-weight:600;margin:6px 0 2px">📜 ${esc(sourceText)}</div>` : ''}
-        <p class="sloka" id="shlokaSanskrit">${esc(shlokaText).replace(/\n/g, '<br>')}</p>
-        ${meaningTe ? `<p class="te" id="shlokaMeaningTe">${esc(meaningTe)}</p>` : ''}
-        ${meaningEn ? `<p class="en" id="shlokaMeaningEn" style="font-size:0.9rem;margin-top:6px;opacity:0.9;color:var(--brown)">${esc(meaningEn)}</p>` : ''}
-        <div class="acts">
-          <button class="listen" id="btnListen"><i>▶</i><span>Listen</span></button>
-          <button class="share" id="btnShare">↗ Share</button>
-        </div>
-      </div>
-    `;
-  }
-
   liveGrid.innerHTML = gridHtml;
-  bindWisdomControls();
 }
 
 function bindWisdomControls() {
