@@ -120,7 +120,7 @@ export const DEFAULT_PATHS = [
     title: "Sadhaka Gurukulam",
     ageRange: "Ages 26 – 55",
     subTe: "ఆధ్యాత్మికం • కుటుంబం\nజీవన విలువలు",
-    imageUrl: "images/Sadhaka%20Gurukulam.png",
+    imageUrl: "images/adults-gurukulam.jpg",
     link: "courses.html?path=sadhaka",
     order: 3
   },
