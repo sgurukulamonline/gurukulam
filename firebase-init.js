@@ -48,6 +48,702 @@ export const YOUTUBE_API_KEY = "";
 // -------------------------------------------------------------
 export const DEFAULT_COURSES = [
   {
+  "id": "sanskrit-learning",
+  "title": "Sanskrit - Learning (Veda Vani)",
+  "desc": "Learn Sanskrit easily with Veda Vani (Sanathana School) — complete 28-episode structured video series with shlokas, conversations & grammar tips.",
+  "type": "free",
+  "price": 0,
+  "lessons": [
+    {
+      "id": "les_skt_1",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | Sarva Sastry | వేదవాణి | Sanatana School",
+      "summary": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి - పరిచయం | Sarva Sastry Tejomurthula | Sresht…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/UB6mJHRqxLU/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_1",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | Sarva Sastry | వేదవాణి | Sanatana School",
+          "url": "https://www.youtube-nocookie.com/embed/UB6mJHRqxLU?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/UB6mJHRqxLU/hqdefault.jpg",
+          "videoId": "UB6mJHRqxLU",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_1",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి -  పరిచయం | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\nసర్వ శాస్త్రి తేజోమూర్తుల \nశ్రేష్ఠ భారత్ \n\n#SreshtaBhaarath #SarvaSastryTejomurthula\n\n\n\nCONTACT FOR LIVE CLASSES:  8333 909 876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333 909 876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_2",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | సంస్కృత సంభాషణ - 1 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | సంస్కృత సంభాషణ - 1 Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthul…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/du6HK6N5N3Y/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_2",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | సంస్కృత సంభాషణ - 1 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/du6HK6N5N3Y?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/du6HK6N5N3Y/hqdefault.jpg",
+          "videoId": "du6HK6N5N3Y",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_2",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | సంస్కృత సంభాషణ - 1 Learn sanksrit  | వేదవాణి | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\nసర్వ శాస్త్రి తేజోమూర్తుల \nశ్రేష్ఠ భారత్ \n\n#SreshtaBhaarath #SarvaSastryTejomurthula\n\n\n\nCONTACT FOR LIVE CLASSES:  8333 909 876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333 909 876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_3",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | సంస్కృత సంభాషణ - 2 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "Episode 2 | Sanatana School | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry …",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/mwUAac0cyB4/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_3",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | సంస్కృత సంభాషణ - 2 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/mwUAac0cyB4?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/mwUAac0cyB4/hqdefault.jpg",
+          "videoId": "mwUAac0cyB4",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_3",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "Episode 2 | Sanatana School | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_4",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | సంస్కృత సంభాషణ - 10 | Sarva Sastry | వేదవాణి |SanatanaSchool",
+      "summary": "CONTACT FOR LIVE CLASSES: 8333909876 Veda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/W1CPby5Xuh4/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_4",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | సంస్కృత సంభాషణ - 10 | Sarva Sastry | వేదవాణి |SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/W1CPby5Xuh4?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/W1CPby5Xuh4/hqdefault.jpg",
+          "videoId": "W1CPby5Xuh4",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_4",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "CONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_5",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 11 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "CONTACT FOR LIVE CLASSES: 8333909876 సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 11 | Sarva Sastry…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/6qwk2cCWps0/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_5",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 11 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/6qwk2cCWps0?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/6qwk2cCWps0/hqdefault.jpg",
+          "videoId": "6qwk2cCWps0",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_5",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "CONTACT FOR LIVE CLASSES:  8333909876\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 11 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_6",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 12 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "CONTACT FOR LIVE CLASSES: 8333909876 సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 12 | Sarva Sastry…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/u5QvcDkw_N8/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_6",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 12 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/u5QvcDkw_N8?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/u5QvcDkw_N8/hqdefault.jpg",
+          "videoId": "u5QvcDkw_N8",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_6",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "CONTACT FOR LIVE CLASSES:  8333909876\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 12 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 11 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_7",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 13 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "CONTACT FOR LIVE CLASSES: 8333909876 సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 13 | Sarva Sastry…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/ogH86cL4ByI/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_7",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 13 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/ogH86cL4ByI?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/ogH86cL4ByI/hqdefault.jpg",
+          "videoId": "ogH86cL4ByI",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_7",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "CONTACT FOR LIVE CLASSES:  8333909876\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 13 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 12 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_8",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 14 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "CONTACT FOR LIVE CLASSES: 8333909876 సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 14 | Sarva Sastry…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/AVOJZTPd0Gg/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_8",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 14 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/AVOJZTPd0Gg?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/AVOJZTPd0Gg/hqdefault.jpg",
+          "videoId": "AVOJZTPd0Gg",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_8",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "CONTACT FOR LIVE CLASSES:  8333909876\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 14 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 13 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_9",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 15 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "CONTACT FOR LIVE CLASSES: 8333909876 సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 14 | Sarva Sastry…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/eD1jA4tdJRY/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_9",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 15 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/eD1jA4tdJRY?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/eD1jA4tdJRY/hqdefault.jpg",
+          "videoId": "eD1jA4tdJRY",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_9",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "CONTACT FOR LIVE CLASSES:  8333909876\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 14 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 13 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_10",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 16 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "CONTACT FOR LIVE CLASSES: 8333909876 సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 15 | Sarva Sastry…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/QfFgPfUdeBk/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_10",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 16 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/QfFgPfUdeBk?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/QfFgPfUdeBk/hqdefault.jpg",
+          "videoId": "QfFgPfUdeBk",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_10",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "CONTACT FOR LIVE CLASSES:  8333909876\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 15 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 14 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_11",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 17 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "CONTACT FOR LIVE CLASSES: 8333909876 సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 16 | Sarva Sastry…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/k9wNkxtAFsE/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_11",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 17 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/k9wNkxtAFsE?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/k9wNkxtAFsE/hqdefault.jpg",
+          "videoId": "k9wNkxtAFsE",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_11",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "CONTACT FOR LIVE CLASSES:  8333909876\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 16 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 15 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_12",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 18 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "CONTACT FOR LIVE CLASSES: 8333909876 సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 17 | Sarva Sastry…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/w3oC-WS_A6k/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_12",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 18 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/w3oC-WS_A6k?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/w3oC-WS_A6k/hqdefault.jpg",
+          "videoId": "w3oC-WS_A6k",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_12",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "CONTACT FOR LIVE CLASSES:  8333909876\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 17 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\n\nసంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 16 | Sarva Sastry | వేదవాణి | SanatanaSchool\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_13",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 19 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "Episode 19 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sr…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/WOULwPCB5Bs/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_13",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 19 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/WOULwPCB5Bs?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/WOULwPCB5Bs/hqdefault.jpg",
+          "videoId": "WOULwPCB5Bs",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_13",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "Episode 19 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_14",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 20 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "Episode 20 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sr…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/SiEQzAAgn4o/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_14",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 20 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/SiEQzAAgn4o?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/SiEQzAAgn4o/hqdefault.jpg",
+          "videoId": "SiEQzAAgn4o",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_14",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "Episode 20 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_15",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 21 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "Episode 21 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sr…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/ph-5u-mKP00/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_15",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 21 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/ph-5u-mKP00?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/ph-5u-mKP00/hqdefault.jpg",
+          "videoId": "ph-5u-mKP00",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_15",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "Episode 21 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_16",
+      "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 22 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+      "summary": "Episode 22 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sr…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/Z84reaviotA/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_16",
+          "type": "video",
+          "title": "సంస్కృతం అతి సులువుగా నేర్చుకుందాం.! | సంస్కృత సంభాషణ - 22 | Sarva Sastry | వేదవాణి | SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/Z84reaviotA?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/Z84reaviotA/hqdefault.jpg",
+          "videoId": "Z84reaviotA",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_16",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "Episode 22 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_17",
+      "title": "EP - 23: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+      "summary": "Episode 23 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sr…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/23MyToLQnY8/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_17",
+          "type": "video",
+          "title": "EP - 23: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/23MyToLQnY8?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/23MyToLQnY8/hqdefault.jpg",
+          "videoId": "23MyToLQnY8",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_17",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "Episode 23 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_18",
+      "title": "EP - 24: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+      "summary": "Episode 24 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sr…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/Rw_UU3YpxQg/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_18",
+          "type": "video",
+          "title": "EP - 24: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/Rw_UU3YpxQg?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/Rw_UU3YpxQg/hqdefault.jpg",
+          "videoId": "Rw_UU3YpxQg",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_18",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "Episode 24 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_19",
+      "title": "EP - 25: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+      "summary": "Episode 25 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sr…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/BIZzgsSjZCw/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_19",
+          "type": "video",
+          "title": "EP - 25: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/BIZzgsSjZCw?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/BIZzgsSjZCw/hqdefault.jpg",
+          "videoId": "BIZzgsSjZCw",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_19",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "Episode 25 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_20",
+      "title": "EP - 26: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+      "summary": "Episode 26 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sr…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/PIL3eMgU5F8/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_20",
+          "type": "video",
+          "title": "EP - 26: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/PIL3eMgU5F8?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/PIL3eMgU5F8/hqdefault.jpg",
+          "videoId": "PIL3eMgU5F8",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_20",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "Episode 26 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_21",
+      "title": "EP - 27: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+      "summary": "Episode 27 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sr…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/KPV90iy3RE4/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_21",
+          "type": "video",
+          "title": "EP - 27: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/KPV90iy3RE4?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/KPV90iy3RE4/hqdefault.jpg",
+          "videoId": "KPV90iy3RE4",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_21",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "Episode 27 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_22",
+      "title": "EP - 28: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+      "summary": "Episode 28 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sr…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/koWx238kiS0/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_22",
+          "type": "video",
+          "title": "EP - 28: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/koWx238kiS0?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/koWx238kiS0/hqdefault.jpg",
+          "videoId": "koWx238kiS0",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_22",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "Episode 28 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_23",
+      "title": "EP - 29: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+      "summary": "Episode 29 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sr…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/4cLi0E_FdO4/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_23",
+          "type": "video",
+          "title": "EP - 29: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/4cLi0E_FdO4?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/4cLi0E_FdO4/hqdefault.jpg",
+          "videoId": "4cLi0E_FdO4",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_23",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "Episode 29 | సంస్కృతం అతి సులువుగా నేర్చుకుందాం..! | Learn sanksrit | వేదవాణి | Sarva Sastry Tejomurthula | Sreshta Bhaarath | Sanatana School\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_24",
+      "title": "EP - 30: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+      "summary": "EP - 30: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool CONTACT F…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/1iugdGm60vQ/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_24",
+          "type": "video",
+          "title": "EP - 30: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/1iugdGm60vQ?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/1iugdGm60vQ/hqdefault.jpg",
+          "videoId": "1iugdGm60vQ",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_24",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "EP - 30: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_25",
+      "title": "EP - 31: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+      "summary": "EP - 31: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool CONTACT F…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/YKhAn6NLS2A/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_25",
+          "type": "video",
+          "title": "EP - 31: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/YKhAn6NLS2A?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/YKhAn6NLS2A/hqdefault.jpg",
+          "videoId": "YKhAn6NLS2A",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_25",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "EP - 31: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_26",
+      "title": "EP - 32: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+      "summary": "EP - 32: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool CONTACT F…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/4TAseLxjz1k/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_26",
+          "type": "video",
+          "title": "EP - 32: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/4TAseLxjz1k?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/4TAseLxjz1k/hqdefault.jpg",
+          "videoId": "4TAseLxjz1k",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_26",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "EP - 32: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_27",
+      "title": "EP - 33: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+      "summary": "EP - 33: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool CONTACT F…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/mZ6c0TvWOio/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_27",
+          "type": "video",
+          "title": "EP - 33: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/mZ6c0TvWOio?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/mZ6c0TvWOio/hqdefault.jpg",
+          "videoId": "mZ6c0TvWOio",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_27",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "EP - 33: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    },
+    {
+      "id": "les_skt_28",
+      "title": "EP - 34: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+      "summary": "EP - 34: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool CONTACT F…",
+      "duration": "Video Lesson",
+      "thumbnail": "https://i.ytimg.com/vi/BBcxY-UejsY/hqdefault.jpg",
+      "blocks": [
+        {
+          "id": "blk_v_28",
+          "type": "video",
+          "title": "EP - 34: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool",
+          "url": "https://www.youtube-nocookie.com/embed/BBcxY-UejsY?rel=0&modestbranding=1&playsinline=1",
+          "thumbnail": "https://i.ytimg.com/vi/BBcxY-UejsY/hqdefault.jpg",
+          "videoId": "BBcxY-UejsY",
+          "provider": "youtube"
+        },
+        {
+          "id": "blk_m_28",
+          "type": "matter",
+          "title": "Lesson Notes & Description",
+          "text": "EP - 34: సంస్కృత సంభాషణ | సంస్కృతం అతి సులువుగా నేర్చుకుందాం | SarvaSastry | వేదవాణి #SanatanaSchool\n\n\nCONTACT FOR LIVE CLASSES:  8333909876\n\nVeda Vāṇi is a unique and enriching programme dedicated to teach Sanskrit in a simple, engaging, and modern format.\nCONTACT FOR LIVE CLASSES:  8333909876\n\n\nKey vocabulary and sentence breakdowns\n\nBasic grammar tips explained clearly\n\nIntroduction to Vedic hymns, subhāṣitas (wise sayings), and Sanskrit literature\n\nDesigned for students, language enthusiasts, and anyone curious about ancient Indian knowledge systems, Veda Vāṇi serves as an inspiring gateway to mastering Sanskrit — one word at a time.\n\nVeda Vāṇi – Let the ancient voice of the Vedas guide your modern learning journey!"
+        }
+      ]
+    }
+  ],
+  "lessonCount": 28,
+  "ageGroups": [
+    "kids",
+    "adults",
+    "bala",
+    "sadhaka"
+  ],
+  "ageGroup": "kids,adults",
+  "imageUrl": "https://i.ytimg.com/vi/UB6mJHRqxLU/hqdefault.jpg",
+  "videoUrl": "https://www.youtube-nocookie.com/embed/UB6mJHRqxLU?rel=0&modestbranding=1&playsinline=1",
+  "published": true,
+  "pinned": true,
+  "pinOrder": 1,
+  "isCustomUserCourse": true,
+  "createdAt": 1733100000000
+},
+  {
     id: "bhagavad-gita",
     title: "Bhagavad Gita for Beginners",
     desc: "Understand the timeless spiritual wisdom of the Bhagavad Gita explained simply with daily life applications.",
